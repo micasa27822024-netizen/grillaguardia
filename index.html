@@ -607,6 +607,7 @@
   .grid-report-preview b{font-size:12.5px}
   .grid-report-preview span{font-size:10.5px; color:var(--muted); line-height:1.45}
   .emp-pick-toolbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .report-emp-pick{margin-top:10px}
   .emp-pick-list{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
   .emp-chip{appearance:none; display:inline-flex; align-items:center; gap:6px; border:1px solid #d5cec1; background:#fff; color:var(--ink-2); border-radius:999px; padding:6px 11px 6px 8px; font-size:11px; font-weight:700; letter-spacing:.01em; cursor:pointer; max-width:100%}
   .emp-chip::before{content:'✓'; display:inline-flex; align-items:center; justify-content:center; width:13px; height:13px; border-radius:4px; border:1.5px solid #b6afa1; background:#fff; color:transparent; font-size:9px; font-weight:900; line-height:1; flex:none}
@@ -1314,7 +1315,15 @@
         <h3>Empleado</h3>
         <div class="report-employee-row">
           <select id="reportEmployee" class="report-select" aria-label="Empleado"></select>
-          <span class="cfg-hint" id="reportEmployeeHint">Elegí una persona o todo el equipo.</span>
+          <span class="cfg-hint" id="reportEmployeeHint">Elegí una persona o todo el equipo. Con «Todos los empleados» podés destildar algunos para exportar solo los que necesitás.</span>
+        </div>
+        <div class="report-emp-pick" id="reportEmpPick" hidden>
+          <div class="emp-pick-toolbar">
+            <button type="button" class="chip-btn" id="reportEmpAll">Todos</button>
+            <button type="button" class="chip-btn" id="reportEmpNone">Ninguno</button>
+            <span class="cfg-hint" id="reportEmpHint"></span>
+          </div>
+          <div class="emp-pick-list" id="reportEmpList" role="group" aria-label="Empleados a incluir"></div>
         </div>
       </section>
       <section class="cfg-section">
@@ -1415,11 +1424,11 @@
       <div class="copy-options" role="radiogroup" aria-label="Forma de copiar">
         <label class="copy-choice">
           <input type="radio" name="copyMode" value="fill" checked>
-          <span><b>Completar solo días vacíos</b><small>Respeta lo que ya cargaste en el mes actual y solo copia donde no hay turno ni código.</small></span>
+          <span><b>Completar solo días vacíos</b><small id="copyFillDesc">Respeta lo que ya cargaste en el mes actual y solo copia donde no hay turno ni código.</small></span>
         </label>
         <label class="copy-choice">
           <input type="radio" name="copyMode" value="replace">
-          <span><b>Reemplazar todo el mes</b><small>Borra lo que haya en el mes actual y lo reemplaza por el mes anterior. Si el mes anterior tiene menos días, los días sobrantes quedan vacíos.</small></span>
+          <span><b id="copyReplaceTitle">Reemplazar todo el mes</b><small id="copyReplaceDesc">Borra lo que haya en el mes actual y lo reemplaza por el mes anterior. Si el mes anterior tiene menos días, los días sobrantes quedan vacíos.</small></span>
         </label>
       </div>
       <p class="copy-note" id="copyNote"></p>
@@ -1699,6 +1708,11 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   const reportSpan = $('#reportSpan');
   const reportError = $('#reportError');
   const reportEmployee = $('#reportEmployee');
+  const reportEmpPick = $('#reportEmpPick');
+  const reportEmpList = $('#reportEmpList');
+  const reportEmpAll = $('#reportEmpAll');
+  const reportEmpNone = $('#reportEmpNone');
+  const reportEmpHint = $('#reportEmpHint');
   const reportPreview = $('#reportPreview');
   const reportViewGrid = $('#reportViewGrid');
   const reportExportXlsx = $('#reportExportXlsx');
@@ -1709,6 +1723,10 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   const copyNote = $('#copyNote');
   const copyError = $('#copyError');
   const copyConfirm = $('#copyConfirm');
+  const copyTitleEl = $('#copyTitle');
+  const copyFillDesc = $('#copyFillDesc');
+  const copyReplaceTitle = $('#copyReplaceTitle');
+  const copyReplaceDesc = $('#copyReplaceDesc');
   const authBtn = $('#authBtn');
   const authModal = $('#authModal');
   const authClose = $('#authClose');
@@ -1951,6 +1969,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   let reportMonthKey = '';
   let reportAnchorIso = '';
   let reportEmployeeId = '';
+  let reportEmpIds = new Set();
   let copySource = null;
   let exportView = 'root';
   let gridReportMode = 'month';
@@ -2317,8 +2336,16 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     }
     clearBtn.textContent = isRange ? 'Limpiar período' : 'Limpiar mes';
     if (copyPrevBtn){
-      copyPrevBtn.disabled = isRange;
-      copyPrevBtn.title = isRange ? 'Cambiá a vista mensual para copiar el mes anterior' : 'Copiar los turnos del mes anterior';
+      if (isRange){
+        const prevRange = previousRangeOf(state.range);
+        copyPrevBtn.disabled = !prevRange;
+        copyPrevBtn.textContent = 'Copiar período anterior';
+        copyPrevBtn.title = prevRange ? 'Copiar los turnos del período anterior' : 'No hay un período anterior disponible para copiar';
+      } else {
+        copyPrevBtn.disabled = false;
+        copyPrevBtn.textContent = 'Copiar mes anterior';
+        copyPrevBtn.title = 'Copiar los turnos del mes anterior';
+      }
     }
     const rangeTitle = isRange && state.range
       ? (state.rangeName ? state.rangeName + ' · ' : '') + formatDmy(state.range.from) + ' al ' + formatDmy(state.range.to)
@@ -2328,9 +2355,12 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       : `Grilla de Turno Guardia · ${MONTH_NAMES[state.month-1]} ${state.year}`;
   }
 
-  function hoursSummaryFor(cal, employeeId){
+  function hoursSummaryFor(cal, employeeId, employeeIds){
     const map = makeStatsMap();
-    const emps = employeeId ? state.employees.filter(emp => emp.id === employeeId) : state.employees;
+    let emps;
+    if (employeeId) emps = state.employees.filter(emp => emp.id === employeeId);
+    else if (Array.isArray(employeeIds)) emps = state.employees.filter(emp => employeeIds.indexOf(emp.id) >= 0);
+    else emps = state.employees;
     const rows = emps.map(emp => {
       let day = 0, night = 0, total = 0;
       const detail = [];
@@ -3595,8 +3625,12 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const opts = options || {};
     const cal = opts.cal || currentCalendar();
     const employeeId = opts.employeeId || '';
-    const { rows, totals, single } = hoursSummaryFor(cal, employeeId);
+    const employeeIds = Array.isArray(opts.employeeIds) ? opts.employeeIds : null;
+    const { rows, totals, single } = hoursSummaryFor(cal, employeeId, employeeIds);
     const empName = single ? ((state.employees.find(e => e.id === employeeId) || {}).name || 'Empleado') : '';
+    const allEmps = state.employees || [];
+    const partial = !single && !!employeeIds && employeeIds.length > 0 && employeeIds.length < allEmps.length;
+    const chosenNames = partial ? allEmps.filter(e => employeeIds.indexOf(e.id) >= 0).map(e => e.name) : [];
     const wb = new ExcelJS.Workbook();
     wb.creator = 'Grilla de Turno Guardia';
     wb.created = new Date();
@@ -3611,7 +3645,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const box = borderBox('thin');
     const periodText = 'Período: ' + formatDmy(cal.days[0].iso) + ' al ' + formatDmy(cal.days[cal.days.length - 1].iso);
     const nightText = 'Horario nocturno: ' + state.nightStart + ' a ' + state.nightEnd + ' · Solo suman los códigos horarios configurados.';
-    const scopeText = single ? 'Empleado: ' + empName : 'Todos los empleados';
+    const scopeText = single ? 'Empleado: ' + empName : (partial ? 'Empleados: ' + chosenNames.join(', ') : 'Todos los empleados');
 
     // Hoja resumen
     const ws = wb.addWorksheet('Horas', {
@@ -3779,8 +3813,13 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const opts = options || {};
     const cal = opts.cal || currentCalendar();
     const employeeId = opts.employeeId || '';
-    const { rows, totals, single } = hoursSummaryFor(cal, employeeId);
+    const employeeIds = Array.isArray(opts.employeeIds) ? opts.employeeIds : null;
+    const { rows, totals, single } = hoursSummaryFor(cal, employeeId, employeeIds);
     const empName = single ? ((state.employees.find(e => e.id === employeeId) || {}).name || 'Empleado') : '';
+    const allEmps = state.employees || [];
+    const partial = !single && !!employeeIds && employeeIds.length > 0 && employeeIds.length < allEmps.length;
+    const chosenNames = partial ? allEmps.filter(e => employeeIds.indexOf(e.id) >= 0).map(e => e.name) : [];
+    const scopeText = single ? 'Empleado: ' + empName : (partial ? 'Empleados: ' + chosenNames.join(', ') : 'Todos los empleados');
     const pageW = 595.28, pageH = 841.89, margin = 36;
     const tableW = pageW - margin * 2;
     const colW = [tableW - 3 * 82, 82, 82, 82];
@@ -3841,7 +3880,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       const night = 'Nocturno: ' + state.nightStart + ' a ' + state.nightEnd;
       text(period, margin, margin + 51, 8.5, false, dark, 'left', 0);
       text(night, margin, margin + 51, 8.5, false, muted, 'right', tableW);
-      text(single ? 'Empleado: ' + empName : 'Todos los empleados', margin, margin + 65, 9, true, dark, 'left', tableW);
+      text(fitText(scopeText, tableW, 9, true), margin, margin + 65, 9, true, dark, 'left', tableW);
 
       // Tabla
       rectFill(margin, tableTop, tableW, headerH, headerBg);
@@ -4571,6 +4610,37 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     }
   }
 
+  function reportSelectedIds(){
+    if (reportEmployee && reportEmployee.value) return [reportEmployee.value];
+    const all = state.employees || [];
+    return all.filter(e => reportEmpIds && reportEmpIds.has(e.id)).map(e => e.id);
+  }
+
+  function renderReportEmployees(){
+    if (!reportEmpPick) return;
+    const show = !(reportEmployee && reportEmployee.value);
+    reportEmpPick.hidden = !show;
+    if (!show) return;
+    const all = state.employees || [];
+    if (!all.length){
+      reportEmpList.innerHTML = '<span class="cfg-hint">No hay personas en la grilla.</span>';
+      reportEmpHint.textContent = '';
+      reportEmpAll.classList.remove('on');
+      reportEmpNone.classList.remove('on');
+      return;
+    }
+    reportEmpList.innerHTML = all.map(emp => {
+      const on = reportEmpIds.has(emp.id);
+      return '<button type="button" class="emp-chip' + (on ? ' active' : '') + '" data-id="' + esc(emp.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(emp.name) + '"><span>' + esc(emp.name) + '</span></button>';
+    }).join('');
+    const n = all.filter(e => reportEmpIds.has(e.id)).length;
+    reportEmpHint.textContent = n === all.length
+      ? (n === 1 ? 'Se exporta el único empleado (1).' : 'Se exportan todos los empleados (' + n + ').')
+      : (n === 0 ? 'No hay empleados seleccionados.' : 'Se exportan ' + n + ' de ' + all.length + ' empleados.');
+    reportEmpAll.classList.toggle('on', n === all.length);
+    reportEmpNone.classList.toggle('on', n === 0);
+  }
+
   function renderReport(){
     reportModeSeg.querySelectorAll('button').forEach(btn => {
       const active = btn.dataset.mode === reportMode;
@@ -4602,9 +4672,22 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
 
     const employeeId = reportEmployee.value || '';
     reportEmployeeId = employeeId;
+    renderReportEmployees();
+    const ids = reportSelectedIds();
+    const allCount = (state.employees || []).length;
+    if (!ids.length){
+      reportError.textContent = 'Elegí al menos un empleado para exportar.';
+      reportExportXlsx.disabled = true;
+      reportExportPdf.disabled = true;
+    }
     const emp = employeeId ? state.employees.find(e => e.id === employeeId) : null;
-    const { rows, totals, single } = hoursSummaryFor(sel.cal, employeeId);
-    const scope = single ? ('Empleado: ' + (emp ? emp.name : 'Seleccionado')) : 'Todos los empleados';
+    const { rows, totals, single } = hoursSummaryFor(sel.cal, employeeId, employeeId ? null : ids);
+    const chosenNames = employeeId ? [] : (state.employees || []).filter(e => ids.indexOf(e.id) >= 0).map(e => e.name);
+    const partial = !single && ids.length > 0 && ids.length < allCount;
+    const scope = single
+      ? ('Empleado: ' + (emp ? emp.name : 'Seleccionado'))
+      : (partial ? (ids.length + ' de ' + allCount + ' empleados: ' + chosenNames.join(', ')) : 'Todos los empleados');
+    const totalLabel = single ? 'Total' : (partial ? 'Total seleccionados' : 'Total equipo');
     const cellNum = (mins) => '<td class="num' + (mins ? '' : ' zero') + '">' + fmtHours(mins) + '</td>';
     const body = rows.length
       ? rows.map(r => '<tr><td>' + esc(r.name) + '</td>' + cellNum(r.day) + cellNum(r.night) + cellNum(r.total) + '</tr>').join('')
@@ -4618,7 +4701,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       '<table class="hours-table" aria-label="Vista previa de horas">' +
       '<thead><tr><th>Empleado</th><th>Diurnas</th><th>Nocturnas</th><th>Total</th></tr></thead>' +
       '<tbody>' + body +
-      '<tr class="total"><td>' + (single ? 'Total' : 'Total equipo') + '</td>' + cellNum(totals.day) + cellNum(totals.night) + cellNum(totals.total) + '</tr>' +
+      '<tr class="total"><td>' + totalLabel + '</td>' + cellNum(totals.day) + cellNum(totals.night) + cellNum(totals.total) + '</tr>' +
       '</tbody></table>';
   }
 
@@ -4649,6 +4732,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     reportTo.value = initialRange.to;
     reportMode = isRange ? 'custom' : 'month';
     fillReportEmployees();
+    reportEmpIds = new Set((state.employees || []).map(e => e.id));
     reportModal.hidden = false;
     document.body.classList.add('modal-open');
     renderReport();
@@ -4704,7 +4788,12 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const sel = getReportSelection();
     if (!sel.valid) return null;
     const emp = reportEmployeeId ? state.employees.find(e => e.id === reportEmployeeId) : null;
-    const suffix = emp ? '-' + reportSlug(emp.name) : '-todos';
+    let suffix = '-todos';
+    if (emp) suffix = '-' + reportSlug(emp.name);
+    else {
+      const ids = reportSelectedIds();
+      if (ids.length && ids.length < (state.employees || []).length) suffix = '-seleccion-' + ids.length;
+    }
     return 'informe-horas-' + sel.from + '_' + sel.to + suffix + '.' + ext;
   }
 
@@ -4712,7 +4801,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const sel = getReportSelection();
     if (!sel.valid) return;
     try {
-      const buf = await buildHoursExcelBuffer({ cal: sel.cal, employeeId: reportEmployeeId });
+      const buf = await buildHoursExcelBuffer({ cal: sel.cal, employeeId: reportEmployeeId, employeeIds: reportSelectedIds() });
       const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
       downloadBlob(blob, reportFileName('xlsx') || ('informe-horas-' + sel.from + '_' + sel.to + '.xlsx'));
       toast('Informe exportado');
@@ -4726,7 +4815,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const sel = getReportSelection();
     if (!sel.valid) return;
     try {
-      const bytes = buildHoursPdfBytes({ cal: sel.cal, employeeId: reportEmployeeId });
+      const bytes = buildHoursPdfBytes({ cal: sel.cal, employeeId: reportEmployeeId, employeeIds: reportSelectedIds() });
       downloadBlob(new Blob([bytes], { type: 'application/pdf' }), reportFileName('pdf') || ('informe-horas-' + sel.from + '_' + sel.to + '.pdf'));
       toast('Informe PDF exportado');
     } catch(err){
@@ -4785,8 +4874,31 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     return count;
   }
 
+  function countRecordsOnDates(dates){
+    const set = new Set(dates);
+    let count = 0;
+    state.employees.forEach(emp => {
+      Object.keys(emp.days).forEach(date => { if (set.has(date)) count++; });
+    });
+    return count;
+  }
+  function previousRangeOf(range){
+    if (!range || !range.from || !range.to) return null;
+    const span = daysInclusive(range.from, range.to);
+    if (!(span >= 1)) return null;
+    const to = addDaysIso(range.from, -1);
+    const from = addDaysIso(to, -(span - 1));
+    if (from < RANGE_LIMITS.min) return null;
+    return { from, to, span };
+  }
+  function rangeIsoDates(from, span){
+    const out = [];
+    for (let i = 0; i < span; i++) out.push(addDaysIso(from, i));
+    return out;
+  }
+
   function openCopy(){
-    if (!canEdit || state.periodMode === 'range') return;
+    if (!canEdit) return;
     if (!popover.hidden) closePopover();
     if (!cfgModal.hidden) closeConfig();
     if (!exportModal.hidden) closeExport();
@@ -4795,18 +4907,43 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     if (!gridReportModal.hidden) closeGridReport();
     if (!execSummaryModal.hidden) closeExecSummary();
     if (!authModal.hidden) fbCloseAuth();
-    const src = previousMonth(state.year, state.month);
-    const dst = { year: state.year, month: state.month };
-    const count = monthRecordCount(src.year, src.month);
-    copySource = { src, dst, count };
-    copyLead.innerHTML = 'Se van a copiar los turnos y códigos de <b>' + esc(monthNameYear(src.year, src.month)) + '</b> a <b>' + esc(monthNameYear(dst.year, dst.month)) + '</b>.';
+    const isRange = state.periodMode === 'range' && !!state.range;
+    let srcLabel, dstLabel, count;
+    if (isRange){
+      const prev = previousRangeOf(state.range);
+      if (!prev){
+        toast('No hay un período anterior para copiar');
+        return;
+      }
+      const srcDates = rangeIsoDates(prev.from, prev.span);
+      const dstDates = rangeIsoDates(state.range.from, prev.span);
+      count = countRecordsOnDates(srcDates);
+      srcLabel = formatDmy(prev.from) + ' al ' + formatDmy(prev.to);
+      dstLabel = formatDmy(state.range.from) + ' al ' + formatDmy(state.range.to);
+      copySource = { isRange: true, srcDates, dstDates, count, word: 'período' };
+    } else {
+      const src = previousMonth(state.year, state.month);
+      const dst = { year: state.year, month: state.month };
+      count = monthRecordCount(src.year, src.month);
+      srcLabel = monthNameYear(src.year, src.month);
+      dstLabel = monthNameYear(dst.year, dst.month);
+      copySource = { isRange: false, src, dst, count, word: 'mes' };
+    }
+    const word = copySource.word;
+    if (copyTitleEl) copyTitleEl.textContent = 'Copiar turnos del ' + word + ' anterior';
+    copyLead.innerHTML = 'Se van a copiar los turnos y códigos de <b>' + esc(srcLabel) + '</b> a <b>' + esc(dstLabel) + '</b>.';
+    if (copyFillDesc) copyFillDesc.textContent = 'Respeta lo que ya cargaste en el ' + word + ' actual y solo copia donde no hay turno ni código.';
+    if (copyReplaceTitle) copyReplaceTitle.textContent = isRange ? 'Reemplazar todo el período' : 'Reemplazar todo el mes';
+    if (copyReplaceDesc) copyReplaceDesc.textContent = isRange
+      ? 'Borra lo que haya en el período actual y lo reemplaza por el período anterior.'
+      : 'Borra lo que haya en el mes actual y lo reemplaza por el mes anterior. Si el mes anterior tiene menos días, los días sobrantes quedan vacíos.';
     const fill = copyModal.querySelector('input[name="copyMode"][value="fill"]');
     if (fill) fill.checked = true;
     copyConfirm.disabled = count === 0;
     copyNote.classList.toggle('warn', count === 0);
     copyNote.textContent = count === 0
-      ? 'No hay turnos cargados en ' + monthNameYear(src.year, src.month) + '. Cargá el mes anterior antes de copiar.'
-      : 'Hay ' + count + (count === 1 ? ' día cargado' : ' días cargados') + ' en ' + monthNameYear(src.year, src.month) + '. El cambio se puede deshacer con Ctrl+Z.';
+      ? 'No hay turnos cargados en ' + srcLabel + '. Cargá el ' + word + ' anterior antes de copiar.'
+      : 'Hay ' + count + (count === 1 ? ' día cargado' : ' días cargados') + ' en ' + srcLabel + '. El cambio se puede deshacer con Ctrl+Z.';
     copyError.textContent = '';
     copyModal.hidden = false;
     document.body.classList.add('modal-open');
@@ -4822,37 +4959,56 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     if (!canEdit){ closeCopy(); return; }
     const modeInput = copyModal.querySelector('input[name="copyMode"]:checked');
     const mode = modeInput ? modeInput.value : 'fill';
-    const { src, dst, count } = copySource;
+    const { count, word } = copySource;
+    const cap = word.charAt(0).toUpperCase() + word.slice(1);
     if (!count){ closeCopy(); return; }
-    const srcPrefix = monthPrefix(src.year, src.month);
-    const dstPrefix = monthPrefix(dst.year, dst.month);
-    const srcDays = new Date(src.year, src.month, 0).getDate();
-    const dstDays = new Date(dst.year, dst.month, 0).getDate();
     let copied = 0;
     pushUndo();
-    state.employees.forEach(emp => {
-      if (mode === 'replace'){
-        Object.keys(emp.days).forEach(k => { if (k.startsWith(dstPrefix)) delete emp.days[k]; });
-      }
-      const sources = [];
-      for (let day = 1; day <= srcDays && day <= dstDays; day++){
-        const rec = emp.days[srcPrefix + pad(day)];
-        if (rec && (rec.t || rec.c)) sources.push({ day, rec: { ...rec } });
-      }
-      sources.forEach(({ day, rec }) => {
-        const dstDate = dstPrefix + pad(day);
-        if (mode === 'fill'){
-          const cur = emp.days[dstDate];
-          if (cur && (cur.t || cur.c)) return;
-        }
-        emp.days[dstDate] = rec;
-        copied++;
+    if (copySource.isRange){
+      const pairs = copySource.srcDates.map((iso, i) => ({ src: iso, dst: copySource.dstDates[i] }));
+      state.employees.forEach(emp => {
+        if (mode === 'replace') pairs.forEach(p => { delete emp.days[p.dst]; });
+        pairs.forEach(p => {
+          const rec = emp.days[p.src];
+          if (!rec || !(rec.t || rec.c)) return;
+          if (mode === 'fill'){
+            const cur = emp.days[p.dst];
+            if (cur && (cur.t || cur.c)) return;
+          }
+          emp.days[p.dst] = { ...rec };
+          copied++;
+        });
       });
-    });
+    } else {
+      const { src, dst } = copySource;
+      const srcPrefix = monthPrefix(src.year, src.month);
+      const dstPrefix = monthPrefix(dst.year, dst.month);
+      const srcDays = new Date(src.year, src.month, 0).getDate();
+      const dstDays = new Date(dst.year, dst.month, 0).getDate();
+      state.employees.forEach(emp => {
+        if (mode === 'replace'){
+          Object.keys(emp.days).forEach(k => { if (k.startsWith(dstPrefix)) delete emp.days[k]; });
+        }
+        const sources = [];
+        for (let day = 1; day <= srcDays && day <= dstDays; day++){
+          const rec = emp.days[srcPrefix + pad(day)];
+          if (rec && (rec.t || rec.c)) sources.push({ day, rec: { ...rec } });
+        }
+        sources.forEach(({ day, rec }) => {
+          const dstDate = dstPrefix + pad(day);
+          if (mode === 'fill'){
+            const cur = emp.days[dstDate];
+            if (cur && (cur.t || cur.c)) return;
+          }
+          emp.days[dstDate] = rec;
+          copied++;
+        });
+      });
+    }
     saveNow();
     render();
     closeCopy();
-    if (copied) toast(mode === 'replace' ? ('Mes reemplazado · ' + copied + (copied === 1 ? ' día copiado' : ' días copiados')) : ('Turnos copiados · ' + copied + (copied === 1 ? ' día completado' : ' días completados')));
+    if (copied) toast(mode === 'replace' ? (cap + ' reemplazado · ' + copied + (copied === 1 ? ' día copiado' : ' días copiados')) : ('Turnos copiados · ' + copied + (copied === 1 ? ' día completado' : ' días completados')));
     else toast('No había días vacíos para completar');
   }
 
@@ -5991,7 +6147,27 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   reportMonth.addEventListener('change', () => { reportMonthKey = reportMonth.value; renderReport(); });
   reportFrom.addEventListener('change', () => renderReport());
   reportTo.addEventListener('change', () => renderReport());
-  reportEmployee.addEventListener('change', () => { reportEmployeeId = reportEmployee.value; renderReport(); });
+  reportEmployee.addEventListener('change', () => {
+    reportEmployeeId = reportEmployee.value;
+    if (!reportEmployee.value) reportEmpIds = new Set((state.employees || []).map(e => e.id));
+    renderReport();
+  });
+  reportEmpList.addEventListener('click', (e) => {
+    const chip = e.target.closest('.emp-chip');
+    if (!chip) return;
+    const id = chip.dataset.id;
+    if (reportEmpIds.has(id)) reportEmpIds.delete(id);
+    else reportEmpIds.add(id);
+    renderReport();
+  });
+  reportEmpAll.addEventListener('click', () => {
+    reportEmpIds = new Set((state.employees || []).map(e => e.id));
+    renderReport();
+  });
+  reportEmpNone.addEventListener('click', () => {
+    reportEmpIds = new Set();
+    renderReport();
+  });
   $('#reportClose').addEventListener('click', closeReport);
   $('#reportCancel').addEventListener('click', closeReport);
   reportModal.addEventListener('pointerdown', (e) => { if (e.target === reportModal) closeReport(); });
