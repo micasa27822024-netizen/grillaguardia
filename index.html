@@ -212,6 +212,11 @@
   .month-band .year{
     font-size:11px; font-weight:600; letter-spacing:.22em; opacity:.72; line-height:1;
   }
+  .month-band .band-name{
+    align-self:center; font-size:10px; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+    border:1.5px solid rgba(255,255,255,.6); border-radius:999px; padding:4px 10px 3px; line-height:1;
+    max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
 
   table.grid{
     border-collapse:collapse;
@@ -446,6 +451,32 @@
   .cfg-quick{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-top:10px}
   .chip-btn{appearance:none; border:1px dashed #bdb6a8; background:#fff; color:var(--ink-2); border-radius:8px; padding:7px 10px; font-size:10px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; cursor:pointer}
   .chip-btn:hover{border-color:var(--ink); color:var(--ink); background:#fffbe5}
+  .chip-btn:disabled{opacity:.42; cursor:default; pointer-events:none}
+  .period-list{display:flex; flex-direction:column; gap:7px; margin-top:9px}
+  .period-empty{margin:0; font-size:11px; color:var(--muted)}
+  .period-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; border:1px solid #e1dbcf; background:#fbfaf7; border-radius:10px; padding:8px 10px}
+  .period-row.active{border-color:var(--ink); background:#fffbe5}
+  .period-row.draft{border-color:var(--ink); border-style:dashed}
+  .period-info{display:flex; flex-direction:column; gap:2px; min-width:0; flex:1 1 170px}
+  .period-name{font-size:12px; font-weight:800; letter-spacing:.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .period-dates{font-size:10px; color:var(--muted); letter-spacing:.02em}
+  .period-actions{display:flex; gap:6px; flex-wrap:wrap}
+  .period-actions .chip-btn{padding:5px 8px; font-size:9px; border-style:solid}
+  .period-actions .period-del{color:#a1442f; border-color:#e3c4b8}
+  .period-actions .period-del:hover{background:#f6dfd7; border-color:#a1442f; color:#a1442f}
+  .period-badge{display:inline-block; margin-left:6px; padding:2px 6px 1px; border-radius:999px; background:var(--ink); color:#fff; font-size:8px; letter-spacing:.1em; text-transform:uppercase; vertical-align:middle}
+  .period-modal{max-width:480px}
+  .period-field{display:flex; flex-direction:column; gap:5px; font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .period-field input{border:1px solid #d5cec1; border-radius:7px; padding:8px 10px; font:inherit; font-size:13px; font-weight:600; letter-spacing:.01em; color:var(--ink); background:#fff}
+  .period-field input:focus{outline:none; border-color:var(--ink); box-shadow:0 0 0 2px rgba(242,236,79,.55)}
+  .period-modal .cfg-range{margin-top:12px}
+  .cfg-range[hidden]{display:none}
+  .period-type-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px}
+  .period-type-label{font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .period-day-input{width:72px; text-align:center; border:1px solid #d5cec1; border-radius:7px; padding:6px 8px; font:inherit; font-size:12px; font-weight:700; color:var(--ink); background:#fff}
+  .period-day-input:focus{outline:none; border-color:var(--ink); box-shadow:0 0 0 2px rgba(242,236,79,.55)}
+  .period-monthly-help{margin:6px 0 0}
+  .period-badge.rec{background:transparent; color:var(--ink-2); border:1px solid #cfc8ba}
   .cfg-hint{font-size:10px; color:var(--muted)}
   .cfg-error{min-height:1.2em; margin:7px 0 0; font-size:11px; color:#a1442f}
   .cfg-codes-wrap{border:1px solid #e1dbcf; border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 1px 0 rgba(43,42,40,.04)}
@@ -575,6 +606,15 @@
   .grid-report-preview{border:1px solid #e1dbcf; border-radius:12px; padding:12px 14px; background:#fbfaf7; display:grid; gap:5px}
   .grid-report-preview b{font-size:12.5px}
   .grid-report-preview span{font-size:10.5px; color:var(--muted); line-height:1.45}
+  .emp-pick-toolbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .emp-pick-list{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+  .emp-chip{appearance:none; display:inline-flex; align-items:center; gap:6px; border:1px solid #d5cec1; background:#fff; color:var(--ink-2); border-radius:999px; padding:6px 11px 6px 8px; font-size:11px; font-weight:700; letter-spacing:.01em; cursor:pointer; max-width:100%}
+  .emp-chip::before{content:'✓'; display:inline-flex; align-items:center; justify-content:center; width:13px; height:13px; border-radius:4px; border:1.5px solid #b6afa1; background:#fff; color:transparent; font-size:9px; font-weight:900; line-height:1; flex:none}
+  .emp-chip:hover{border-color:var(--ink); color:var(--ink)}
+  .emp-chip.active{background:var(--ink); border-color:var(--ink); color:#fff}
+  .emp-chip.active::before{background:var(--hl); border-color:var(--hl); color:#2b2a28}
+  .emp-chip span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:190px}
+  .chip-btn.on{border-style:solid; border-color:var(--ink); color:var(--ink); background:#fffbe5}
   .export-name{font-size:12px; font-weight:700; letter-spacing:.02em; align-self:end}
   .export-desc{font-size:10.5px; line-height:1.4; color:var(--muted); align-self:start; margin-top:2px}
   .shortcuts-modal{max-width:680px}
@@ -898,6 +938,17 @@
     html[data-theme="dark"] .auth-error{color:#e7a08a}
     html[data-theme="dark"] .btn.primary{background:var(--hl); color:var(--on-hl); border-color:var(--hl)}
     html[data-theme="dark"] .btn.primary:hover{background:#e6d55b; border-color:#e6d55b}
+    html[data-theme="dark"] .period-row{background:#1b1e23; border-color:#3b4049}
+    html[data-theme="dark"] .period-row.active{border-color:var(--hl); background:#2b2a1c}
+    html[data-theme="dark"] .period-row.draft{border-color:#aeb4bd}
+    html[data-theme="dark"] .period-badge{background:var(--hl); color:var(--on-hl)}
+    html[data-theme="dark"] .period-day-input{background:#171a1e; border-color:#454b55; color:var(--ink)}
+    html[data-theme="dark"] .period-day-input:focus{border-color:var(--hl); box-shadow:0 0 0 2px rgba(217,201,79,.28)}
+    html[data-theme="dark"] .period-badge.rec{background:transparent; border-color:#4e5560; color:var(--ink-2)}
+    html[data-theme="dark"] .period-actions .period-del{color:#e7a591; border-color:#5c4039}
+    html[data-theme="dark"] .period-actions .period-del:hover{background:#3a2724; border-color:#b67665; color:#e7a591}
+    html[data-theme="dark"] .period-field input{background:#171a1e; border-color:#454b55; color:var(--ink)}
+    html[data-theme="dark"] .period-field input:focus{border-color:var(--hl); box-shadow:0 0 0 2px rgba(217,201,79,.28)}
     html[data-theme="dark"] .btn:disabled,
     html[data-theme="dark"] .mini-btn:disabled{background:#20242a; border-color:#3b4049}
     html[data-theme="dark"] .report-preview,
@@ -906,6 +957,12 @@
     html[data-theme="dark"] .key-row,
     html[data-theme="dark"] .auth-session{background:#1b1e23; border-color:#3b4049}
     html[data-theme="dark"] .exec-preview tr.top td{background:#34301f}
+    html[data-theme="dark"] .emp-chip{background:#24282f; border-color:#555b65; color:var(--ink-2)}
+    html[data-theme="dark"] .emp-chip:hover{border-color:#aeb4bd; color:var(--ink)}
+    html[data-theme="dark"] .emp-chip.active{background:var(--hl); border-color:var(--hl); color:var(--on-hl)}
+    html[data-theme="dark"] .emp-chip::before{background:#171a1e; border-color:#6a7280}
+    html[data-theme="dark"] .emp-chip.active::before{background:var(--on-hl); border-color:var(--on-hl); color:var(--hl)}
+    html[data-theme="dark"] .chip-btn.on{border-color:var(--hl); color:var(--ink); background:#332f1e}
     html[data-theme="dark"] .copy-choice{background:#1e2228; border-color:#3e434d}
     html[data-theme="dark"] .copy-choice:hover{background:#262b33; border-color:#7d838e}
     html[data-theme="dark"] .copy-choice:has(input:checked){background:#332f1e; border-color:#b5a74a; box-shadow:0 0 0 1px rgba(217,201,79,.18)}
@@ -951,6 +1008,7 @@
     .month-band .month{font-size:24px; letter-spacing:.18em}
     .month-band .month.range{font-size:17px; letter-spacing:.12em}
     .month-band .year{font-size:10px}
+    .month-band .band-name{padding:2px 8px 1px; font-size:9px; max-width:160px}
     thead .wd{height:21px; font-size:8px}
     thead .date{height:27px; font-size:11px}
     th.name{font-size:10px; line-height:1.22; padding:3px 5px; border-right-width:1.2px}
@@ -1063,6 +1121,15 @@
         <p class="cfg-error" id="cfgError" role="alert"></p>
       </section>
       <section class="cfg-section">
+        <h3>Períodos guardados</h3>
+        <p class="cfg-help">Guardá un período con un nombre a gusto (por ejemplo "Periodo DP") para volver a usarlo cuando quieras. Podés crearlo con fechas fijas o como <b>Cada mes</b> (por ejemplo, del día 20 del mes anterior al 20 del mes en curso): ese se recalcula solo mes a mes.</p>
+        <div class="period-list" id="cfgPeriodList"></div>
+        <div class="cfg-add-row">
+          <button type="button" class="chip-btn" id="cfgAddPeriod">+ Nuevo período</button>
+          <span class="cfg-hint">Al crear un período se completa el rango; después tocá Aplicar para verlo en la grilla.</span>
+        </div>
+      </section>
+      <section class="cfg-section">
         <h3>Horas por código</h3>
         <p class="cfg-help">Cambiá la letra o los horarios de cada código, o agregá uno nuevo. Si un turno cruza la medianoche, poné el horario tal cual (por ejemplo 19:00 a 07:00). M, N, F, 0 y VAC no suman horas.</p>
         <div class="cfg-codes-wrap">
@@ -1086,6 +1153,45 @@
     <div class="modal-foot">
       <button type="button" class="btn" id="cfgCancel">Cancelar</button>
       <button type="button" class="btn primary" id="cfgApply">Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="periodModal" hidden>
+  <div class="modal period-modal" role="dialog" aria-modal="true" aria-labelledby="periodTitle">
+    <div class="modal-head">
+      <h2 id="periodTitle">Nuevo período</h2>
+      <button type="button" class="modal-close" id="periodClose" aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-body">
+      <section class="cfg-section">
+        <label class="period-field" for="periodName">Nombre del período
+          <input type="text" id="periodName" maxlength="40" placeholder="Periodo DP" autocomplete="off" spellcheck="false" autocapitalize="words">
+        </label>
+        <div class="period-type-row">
+          <span class="period-type-label">Tipo de período</span>
+          <div class="seg" id="periodType" role="group" aria-label="Tipo de período">
+            <button type="button" data-type="fixed">Fechas fijas</button>
+            <button type="button" data-type="monthly">Cada mes</button>
+          </div>
+        </div>
+        <div class="cfg-range" id="periodFixedRow">
+          <label>Desde<input type="date" id="periodFrom" min="2024-12-01" max="2040-12-31"></label>
+          <label>Hasta<input type="date" id="periodTo" min="2024-12-01" max="2040-12-31"></label>
+          <span class="cfg-span" id="periodSpan"></span>
+        </div>
+        <div class="cfg-range" id="periodMonthlyRow" hidden>
+          <label>Del día<input type="number" id="periodFromDay" min="1" max="31" step="1" inputmode="numeric" class="period-day-input"></label>
+          <label>Al día<input type="number" id="periodToDay" min="1" max="31" step="1" inputmode="numeric" class="period-day-input"></label>
+          <span class="cfg-span" id="periodMonthlySpan"></span>
+        </div>
+        <p class="cfg-help period-monthly-help" id="periodMonthlyHelp" hidden></p>
+        <p class="cfg-error" id="periodError" role="alert"></p>
+      </section>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="periodCancel">Cancelar</button>
+      <button type="button" class="btn primary" id="periodSave">Guardar período</button>
     </div>
   </div>
 </div>
@@ -1247,7 +1353,17 @@
           <label>Desde<input type="date" id="gridReportFrom" min="2024-12-01" max="2040-12-31"></label>
           <label>Hasta<input type="date" id="gridReportTo" min="2024-12-01" max="2040-12-31"></label>
         </div>
-        <p class="cfg-help">Exporta la grilla completa del mes o del rango de fechas elegido, con turnos, códigos, fines de semana y feriados. El rango personalizado admite hasta 62 días. Primero podés revisarla en pantalla con «Ver grilla» y después descargarla.</p>
+        <p class="cfg-help">Exporta la grilla del mes o del rango de fechas elegido, con turnos, códigos, fines de semana y feriados. El rango personalizado admite hasta 62 días. Primero podés revisarla en pantalla con «Ver grilla» y después descargarla.</p>
+      </section>
+      <section class="cfg-section">
+        <h3>Empleados a incluir</h3>
+        <p class="cfg-help">Elegí todos los empleados o solo algunos: la selección se aplica al Excel y al PDF. «Ver grilla» muestra la grilla completa en pantalla.</p>
+        <div class="emp-pick-toolbar">
+          <button type="button" class="chip-btn" id="gridReportEmpAll">Todos</button>
+          <button type="button" class="chip-btn" id="gridReportEmpNone">Ninguno</button>
+          <span class="cfg-hint" id="gridReportEmpHint"></span>
+        </div>
+        <div class="emp-pick-list" id="gridReportEmpList" role="group" aria-label="Empleados a incluir"></div>
       </section>
       <section class="cfg-section">
         <h3>Vista previa</h3>
@@ -1560,6 +1676,10 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   const gridReportViewGrid = $('#gridReportViewGrid');
   const gridReportXlsx = $('#gridReportXlsx');
   const gridReportPdf = $('#gridReportPdf');
+  const gridReportEmpList = $('#gridReportEmpList');
+  const gridReportEmpAll = $('#gridReportEmpAll');
+  const gridReportEmpNone = $('#gridReportEmpNone');
+  const gridReportEmpHint = $('#gridReportEmpHint');
   const execSummaryModal = $('#execSummaryModal');
   const execSummaryLead = $('#execSummaryLead');
   const execSummaryKpis = $('#execSummaryKpis');
@@ -1704,7 +1824,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     if (YEARS.includes(now.getFullYear())) { month = now.getMonth()+1; year = now.getFullYear(); }
     return {
       month, year,
-      periodMode: 'month', range: null,
+      periodMode: 'month', range: null, rangeName: null, rangeId: null, periods: [],
       codeTimes: defaultTimes(),
       nightStart: DEFAULT_NIGHT.start, nightEnd: DEFAULT_NIGHT.end,
       employees: DEFAULT_NAMES.map((name, i) => ({ id: uid(), name, shift: DEFAULT_SHIFTS[i] || 'M', days: {} }))
@@ -1717,7 +1837,11 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       month: Number(obj.month) || 12, year: Number(obj.year) || 2026,
       periodMode: obj.periodMode === 'range' ? 'range' : 'month',
       range: null,
+      rangeName: null,
+      rangeId: null,
+      periods: [],
       codeTimes: defaultTimes(),
+
       nightStart: validTime(obj.nightStart) ? obj.nightStart : DEFAULT_NIGHT.start,
       nightEnd: validTime(obj.nightEnd) ? obj.nightEnd : DEFAULT_NIGHT.end,
       employees: []
@@ -1735,9 +1859,13 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       if (!st.range) st.periodMode = 'month';
       else {
         const d = dateFromIso(st.range.to);
-        st.year = d.getFullYear(); st.month = d.getMonth()+1;
+        st.year = d.getFullYear(); st.month = d.getMonth() + 1;
       }
     }
+    st.periods = normalizePeriods(obj.periods);
+    if (st.range && typeof obj.rangeName === 'string' && obj.rangeName.trim()) st.rangeName = cleanPeriodName(obj.rangeName);
+    if (st.range && typeof obj.rangeId === 'string' && obj.rangeId) st.rangeId = obj.rangeId;
+    if (!st.range || !st.rangeId || !st.periods.some(p => p.id === st.rangeId)) st.rangeId = null;
     if (obj.codeTimes && typeof obj.codeTimes === 'object'){
       const cleanTimes = {};
       for (const rawCode of Object.keys(obj.codeTimes)){
@@ -1792,6 +1920,9 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
 
   let statMap = {};
   let state = loadState() || freshState();
+  if (syncRecurringPeriodToToday()){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+  }
   let activeCode = null; // null = menú por celda; '' = borrador; código = pincel
   let selectionMode = false;
   let selected = new Set();
@@ -1823,6 +1954,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   let copySource = null;
   let exportView = 'root';
   let gridReportMode = 'month';
+  let gridReportEmpIds = new Set();
 
   function applyEditMode(on){
     const next = !!on;
@@ -1903,16 +2035,12 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   }
 
   function buildCalendarMonth(year, month){
-    const first = new Date(year, month-1, 1);
-    const offset = (first.getDay() + 6) % 7; // lunes = 0
     const dim = new Date(year, month, 0).getDate();
-    const total = Math.ceil((offset + dim) / 7) * 7;
     const days = [];
-    for (let i = 0; i < total; i++){
-      const d = new Date(year, month-1, 1 - offset + i);
-      days.push(dayMeta(d, d.getMonth() === month-1 && d.getFullYear() === year));
+    for (let day = 1; day <= dim; day++){
+      days.push(dayMeta(new Date(year, month-1, day), true));
     }
-    return { days, weeks: total / 7 };
+    return { days };
   }
 
   function buildCalendarRange(fromIso, toIso){
@@ -1934,8 +2062,28 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     return buildCalendarMonth(state.year, state.month);
   }
 
+  function shiftRangeStep(delta){
+    const ap = activePeriod();
+    const wasMonthly = !!(ap && ap.type === 'monthly' && periodMatchesRange(ap, state.range));
+    const r = getShiftedRange(delta);
+    if (!r) return false;
+    state.range = r;
+    const meta = wasMonthly ? { name: ap.name, id: ap.id } : periodMetaForRange(r, null);
+    state.rangeName = meta.name || null;
+    state.rangeId = meta.id || null;
+    const d = dateFromIso(r.to);
+    state.year = d.getFullYear(); state.month = d.getMonth() + 1;
+    return true;
+  }
+
   function getShiftedRange(delta){
     if (state.periodMode !== 'range' || !state.range) return null;
+    const ap = activePeriod();
+    if (ap && ap.type === 'monthly' && periodMatchesRange(ap, state.range)){
+      let y = state.year, m = state.month + delta;
+      if (m < 1){ m = 12; y--; } else if (m > 12){ m = 1; y++; }
+      return recurringRange(ap, y, m);
+    }
     const from = shiftIsoByMonths(state.range.from, delta);
     const to = shiftIsoByMonths(state.range.to, delta);
     if (from < RANGE_LIMITS.min || to > RANGE_LIMITS.max) return null;
@@ -1952,7 +2100,8 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       const sameYear = a.getFullYear() === b.getFullYear();
       const text = sameYear ? `${left} → ${right}` : `${left} ${a.getFullYear()} → ${right} ${b.getFullYear()}`;
       const cls = 'month range' + (text.length > 21 ? ' long' : '');
-      return `<span class="band-inner"><span class="${cls}">${text}</span>${sameYear ? `<span class="year">${a.getFullYear()}</span>` : ''}</span>`;
+      const nm = state.rangeName ? `<span class="band-name" title="${esc(state.rangeName)}">${esc(state.rangeName)}</span>` : '';
+      return `<span class="band-inner">${nm}<span class="${cls}">${text}</span>${sameYear ? `<span class="year">${a.getFullYear()}</span>` : ''}</span>`;
     }
     return `<span class="band-inner"><span class="month">${MONTH_NAMES[state.month-1].toUpperCase()}</span><span class="year">${state.year}</span></span>`;
   }
@@ -2134,12 +2283,12 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       `</div>`;
   }
 
-  function navRangeText(r){
+  function navRangeText(r, name){
     const [fy,fm,fd] = r.from.split('-');
     const [ty,tm,td] = r.to.split('-');
     const from = fd + ' ' + MONTH_SHORT[Number(fm)-1] + (fy !== ty ? ' ' + fy : '');
     const to = td + ' ' + MONTH_SHORT[Number(tm)-1] + ' ' + ty;
-    return from + ' → ' + to;
+    return (name ? name + ' · ' : '') + from + ' → ' + to;
   }
 
   function renderControls(cal){
@@ -2151,7 +2300,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     monthSelect.hidden = isRange;
     yearSelect.hidden = isRange;
     navRange.hidden = !isRange;
-    navRange.textContent = isRange && state.range ? navRangeText(state.range) : '';
+    navRange.textContent = isRange && state.range ? navRangeText(state.range, state.rangeName) : '';
     monthSelect.title = isRange ? 'En rango personalizado, cambiá las fechas desde Configurar' : '';
     yearSelect.title = monthSelect.title;
     const min = YEARS[0], max = YEARS[YEARS.length-1];
@@ -2171,8 +2320,11 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       copyPrevBtn.disabled = isRange;
       copyPrevBtn.title = isRange ? 'Cambiá a vista mensual para copiar el mes anterior' : 'Copiar los turnos del mes anterior';
     }
-    document.title = isRange && state.range
-      ? `Grilla de Turno Guardia · ${formatDmy(state.range.from)} al ${formatDmy(state.range.to)}`
+    const rangeTitle = isRange && state.range
+      ? (state.rangeName ? state.rangeName + ' · ' : '') + formatDmy(state.range.from) + ' al ' + formatDmy(state.range.to)
+      : '';
+    document.title = rangeTitle
+      ? `Grilla de Turno Guardia · ${rangeTitle}`
       : `Grilla de Turno Guardia · ${MONTH_NAMES[state.month-1]} ${state.year}`;
   }
 
@@ -2740,7 +2892,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     cfgTo.disabled = !isRange;
     $('#cfgModeHelp').textContent = isRange
       ? 'La grilla muestra exactamente las fechas elegidas. Podés usar el atajo de 28 a 28 o cargar cualquier tramo.'
-      : 'La grilla muestra el mes completo de lunes a domingo, con los días de los meses vecinos.';
+      : 'La grilla muestra los días 1 al último del mes (30, 31 o el que corresponda), sin días de los meses vecinos.';
   }
 
   function updateCfgSpan(){
@@ -2787,6 +2939,393 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     });
   }
 
+  /* ---------- períodos guardados con nombre ---------- */
+  function cleanPeriodName(v){
+    return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 40);
+  }
+
+  function isValidRangeDates(f, t){
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f || '') || !/^\d{4}-\d{2}-\d{2}$/.test(t || '')) return false;
+    if (t < f) return false;
+    if (f < RANGE_LIMITS.min || t > RANGE_LIMITS.max) return false;
+    const sp = daysInclusive(f, t);
+    return sp >= 1 && sp <= RANGE_LIMITS.maxDays;
+  }
+
+  function normalizePeriods(list){
+    const out = [];
+    const ids = new Set();
+    if (!Array.isArray(list)) return out;
+    for (const p of list){
+      if (!p || typeof p !== 'object') continue;
+      let id = (typeof p.id === 'string' && p.id) ? p.id : uid();
+      while (ids.has(id)) id = uid();
+      const name = cleanPeriodName(p.name) || 'Período sin nombre';
+      if (p.type === 'monthly'){
+        const a = Number(p.fromDay), b = Number(p.toDay);
+        if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || a > 31 || b < 1 || b > 31) continue;
+        ids.add(id);
+        out.push({ id, name, type: 'monthly', fromDay: a, toDay: b });
+      } else {
+        const f = typeof p.from === 'string' ? p.from : '';
+        const t = typeof p.to === 'string' ? p.to : '';
+        if (!isValidRangeDates(f, t)) continue;
+        ids.add(id);
+        out.push({ id, name, type: 'fixed', from: f, to: t });
+      }
+      if (out.length >= 30) break;
+    }
+    return out;
+  }
+
+  function daysInMonthOf(y, m){ return new Date(y, m, 0).getDate(); }
+
+  function todayYM(){
+    const now = new Date();
+    let y = now.getFullYear(), m = now.getMonth() + 1;
+    if (!YEARS.includes(y)){ y = YEARS[YEARS.length - 1]; m = 12; }
+    return { y, m };
+  }
+
+  function recurringRange(p, y, m){
+    // Del día fromDay del mes anterior al día toDay del mes de referencia (y, m)
+    if (!p || p.type !== 'monthly') return null;
+    let py = y, pm = m - 1;
+    if (pm < 1){ pm = 12; py--; }
+    const fd = Math.min(p.fromDay, daysInMonthOf(py, pm));
+    const td = Math.min(p.toDay, daysInMonthOf(y, m));
+    const from = py + '-' + pad(pm) + '-' + pad(fd);
+    const to = y + '-' + pad(m) + '-' + pad(td);
+    if (!isValidRangeDates(from, to)) return null;
+    return { from, to };
+  }
+
+  function periodRangeFor(p, y, m){
+    if (!p) return null;
+    if (p.type === 'monthly') return recurringRange(p, y, m);
+    return isValidRangeDates(p.from, p.to) ? { from: p.from, to: p.to } : null;
+  }
+
+  function periodMatchesRange(p, r){
+    if (!p || !r) return false;
+    if (p.type === 'monthly'){
+      const d = dateFromIso(r.to);
+      const rr = recurringRange(p, d.getFullYear(), d.getMonth() + 1);
+      return !!rr && rr.from === r.from && rr.to === r.to;
+    }
+    return p.from === r.from && p.to === r.to;
+  }
+
+  function activePeriod(){
+    const list = state.periods || [];
+    if (state.rangeId){ const p = list.find(x => x.id === state.rangeId); if (p) return p; }
+    if (state.rangeName){ const p = list.find(x => x.name === state.rangeName); if (p) return p; }
+    return null;
+  }
+
+  function periodMetaForRange(r, preferred){
+    if (preferred && periodMatchesRange(preferred, r)) return { name: preferred.name, id: preferred.id };
+    const p = (state.periods || []).find(x => periodMatchesRange(x, r));
+    return p ? { name: p.name, id: p.id } : { name: null, id: null };
+  }
+
+  function savedPeriodNameFor(from, to){
+    const p = (state.periods || []).find(x => periodMatchesRange(x, { from, to }));
+    return p ? p.name : '';
+  }
+
+  function syncRecurringPeriodToToday(){
+    if (state.periodMode !== 'range' || !state.range) return false;
+    const ap = activePeriod();
+    if (!ap || ap.type !== 'monthly') return false;
+    const t = todayYM();
+    const r = recurringRange(ap, t.y, t.m);
+    if (!r) return false;
+    if (state.range.from === r.from && state.range.to === r.to && state.year === t.y && state.month === t.m && state.rangeName === ap.name && state.rangeId === ap.id) return false;
+    state.range = r;
+    state.year = t.y; state.month = t.m;
+    state.rangeName = ap.name; state.rangeId = ap.id;
+    return true;
+  }
+
+  function activeRangeNameFor(from, to){
+    if (state.periodMode === 'range' && state.range && state.range.from === from && state.range.to === to && state.rangeName) return state.rangeName;
+    return savedPeriodNameFor(from, to);
+  }
+
+  function rangeLabelWithName(from, to){
+    const base = formatDmy(from) + ' al ' + formatDmy(to);
+    const nm = activeRangeNameFor(from, to);
+    return nm ? nm.toUpperCase() + ' · ' + base : base;
+  }
+
+  const periodModal = $('#periodModal');
+  const periodNameInput = $('#periodName');
+  const periodFromInput = $('#periodFrom');
+  const periodToInput = $('#periodTo');
+  const periodSpanEl = $('#periodSpan');
+  const periodErrorEl = $('#periodError');
+  const periodTypeSeg = $('#periodType');
+  const periodFixedRow = $('#periodFixedRow');
+  const periodMonthlyRow = $('#periodMonthlyRow');
+  const periodFromDayInput = $('#periodFromDay');
+  const periodToDayInput = $('#periodToDay');
+  const periodMonthlySpanEl = $('#periodMonthlySpan');
+  const periodMonthlyHelp = $('#periodMonthlyHelp');
+  let draftPeriodId = null;
+  let editingPeriodId = null;
+  let periodDraftType = 'fixed';
+
+  function activePeriodId(){
+    if (state.periodMode !== 'range' || !state.range) return null;
+    const ap = activePeriod();
+    if (ap && periodMatchesRange(ap, state.range)) return ap.id;
+    return null;
+  }
+
+  function periodRowHTML(p, isActive, isDraft){
+    let dates;
+    if (p.type === 'monthly'){
+      const t = todayYM();
+      const ex = recurringRange(p, t.y, t.m);
+      const exText = ex ? ' · ahora: ' + esc(formatDmy(ex.from)) + ' → ' + esc(formatDmy(ex.to)) + ' (' + daysInclusive(ex.from, ex.to) + ' días)' : '';
+      dates = 'Cada mes · del día ' + p.fromDay + ' del mes anterior al día ' + p.toDay + ' del mes en curso' + exText;
+    } else {
+      const sp = daysInclusive(p.from, p.to);
+      dates = esc(formatDmy(p.from)) + ' → ' + esc(formatDmy(p.to)) + ' · ' + sp + (sp === 1 ? ' día' : ' días');
+    }
+    return '<div class="period-row' + (isActive ? ' active' : '') + (isDraft && !isActive ? ' draft' : '') + '" data-id="' + esc(p.id) + '">' +
+      '<div class="period-info">' +
+        '<span class="period-name">' + esc(p.name) + (p.type === 'monthly' ? '<span class="period-badge rec">Cada mes</span>' : '') + (isActive ? '<span class="period-badge">En uso</span>' : '') + '</span>' +
+        '<span class="period-dates">' + dates + '</span>' +
+      '</div>' +
+      '<div class="period-actions">' +
+        '<button type="button" class="chip-btn" data-act="use">Usar</button>' +
+        '<button type="button" class="chip-btn" data-act="edit">Renombrar</button>' +
+        '<button type="button" class="chip-btn period-del" data-act="del">Quitar</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderPeriodList(){
+    const host = $('#cfgPeriodList');
+    if (!host) return;
+    const list = state.periods || [];
+    if (!list.length){
+      host.innerHTML = '<p class="period-empty">Todavía no guardaste ningún período.</p>';
+      return;
+    }
+    const act = activePeriodId();
+    host.innerHTML = list.map(p => periodRowHTML(p, p.id === act, p.id === draftPeriodId)).join('');
+  }
+
+  function syncPeriodTypeUI(){
+    if (periodTypeSeg) periodTypeSeg.querySelectorAll('button').forEach(b => {
+      const on = b.dataset.type === periodDraftType;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    syncPeriodSpan();
+  }
+
+  function syncPeriodSpan(){
+    const isMonthly = periodDraftType === 'monthly';
+    if (periodFixedRow) periodFixedRow.hidden = isMonthly;
+    if (periodMonthlyRow) periodMonthlyRow.hidden = !isMonthly;
+    if (periodMonthlyHelp) periodMonthlyHelp.hidden = !isMonthly;
+    if (!isMonthly){
+      const f = periodFromInput.value, t = periodToInput.value;
+      if (!f || !t){ periodSpanEl.textContent = ''; return; }
+      if (t < f){ periodSpanEl.textContent = 'La fecha "Hasta" debe ser posterior a "Desde".'; return; }
+      const n = daysInclusive(f, t);
+      periodSpanEl.textContent = n + (n === 1 ? ' día' : ' días') + ' en la grilla (máx. ' + RANGE_LIMITS.maxDays + ')';
+      return;
+    }
+    const a = Math.floor(Number(periodFromDayInput.value)), b = Math.floor(Number(periodToDayInput.value));
+    if (!(a >= 1 && a <= 31) || !(b >= 1 && b <= 31)){
+      periodMonthlySpanEl.textContent = '';
+      periodMonthlyHelp.textContent = 'Poné dos números de día entre 1 y 31. Por ejemplo: del día 20 del mes anterior al 20 del mes en curso.';
+      return;
+    }
+    const t = todayYM();
+    const ex = recurringRange({ type: 'monthly', fromDay: a, toDay: b }, t.y, t.m);
+    if (!ex){
+      periodMonthlySpanEl.textContent = '';
+      periodMonthlyHelp.textContent = 'Revisá los días: el período tiene que durar entre 1 y ' + RANGE_LIMITS.maxDays + ' días.';
+      return;
+    }
+    const n = daysInclusive(ex.from, ex.to);
+    periodMonthlySpanEl.textContent = n + (n === 1 ? ' día' : ' días') + ' en la grilla';
+    periodMonthlyHelp.textContent = 'Usa el mes en curso y el anterior: del día ' + a + ' del mes anterior al día ' + b + ' del mes en curso. Se recalcula solo cada mes. Ejemplo para ' + MONTH_NAMES[t.m - 1].toLowerCase() + ' ' + t.y + ': ' + formatDmy(ex.from) + ' → ' + formatDmy(ex.to) + '.';
+  }
+
+  function openPeriodModal(period){
+    editingPeriodId = period ? period.id : null;
+    periodErrorEl.textContent = '';
+    $('#periodTitle').textContent = period ? 'Renombrar período' : 'Nuevo período';
+    $('#periodSave').textContent = period ? 'Guardar cambios' : 'Guardar período';
+    periodDraftType = (period && period.type === 'monthly') ? 'monthly' : 'fixed';
+    if (period){
+      periodNameInput.value = period.name;
+      if (periodDraftType === 'monthly'){
+        periodFromDayInput.value = String(period.fromDay);
+        periodToDayInput.value = String(period.toDay);
+      } else {
+        periodFromInput.value = period.from;
+        periodToInput.value = period.to;
+      }
+    } else {
+      periodNameInput.value = '';
+      let f = cfgFrom.value, t = cfgTo.value;
+      if (!isValidRangeDates(f, t)){ const r = monthDefaultRange(); f = r.from; t = r.to; }
+      periodFromInput.value = f;
+      periodToInput.value = t;
+      if (!/^\d+$/.test(periodFromDayInput.value || '')) periodFromDayInput.value = '20';
+      if (!/^\d+$/.test(periodToDayInput.value || '')) periodToDayInput.value = '20';
+    }
+    syncPeriodTypeUI();
+    periodModal.hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(() => { try { periodNameInput.focus(); periodNameInput.select(); } catch(e){} }, 30);
+  }
+
+  function closePeriodModal(){
+    periodModal.hidden = true;
+    editingPeriodId = null;
+    syncModalOpen();
+  }
+
+  function savePeriodModal(){
+    periodErrorEl.textContent = '';
+    const name = cleanPeriodName(periodNameInput.value);
+    if (!name){ periodErrorEl.textContent = 'Poné un nombre para el período (por ejemplo, Periodo DP).'; periodNameInput.focus(); return; }
+    const isMonthly = periodDraftType === 'monthly';
+    let f = '', t = '', fromDay = 0, toDay = 0;
+    if (isMonthly){
+      const a = Number(periodFromDayInput.value), b = Number(periodToDayInput.value);
+      if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || a > 31 || b < 1 || b > 31){
+        periodErrorEl.textContent = 'Los días van del 1 al 31 (por ejemplo, del día 20 al día 20).'; return;
+      }
+      fromDay = a; toDay = b;
+      const t0 = todayYM();
+      const probe = recurringRange({ type: 'monthly', fromDay, toDay }, t0.y, t0.m);
+      if (!probe){ periodErrorEl.textContent = 'Revisá los días: el período tiene que durar entre 1 y ' + RANGE_LIMITS.maxDays + ' días.'; return; }
+    } else {
+      f = periodFromInput.value; t = periodToInput.value;
+      if (!f || !t){ periodErrorEl.textContent = 'Completá las fechas "Desde" y "Hasta".'; return; }
+      if (t < f){ periodErrorEl.textContent = 'La fecha "Hasta" debe ser posterior a "Desde".'; return; }
+      if (f < RANGE_LIMITS.min || t > RANGE_LIMITS.max){ periodErrorEl.textContent = 'Las fechas deben estar entre el 01/12/2024 y el 31/12/2040.'; return; }
+      const span0 = daysInclusive(f, t);
+      if (span0 < 1 || span0 > RANGE_LIMITS.maxDays){ periodErrorEl.textContent = 'El período admite hasta ' + RANGE_LIMITS.maxDays + ' días (elegiste ' + span0 + ').'; return; }
+    }
+    const list = state.periods || (state.periods = []);
+    const dup = list.find(p => p.id !== editingPeriodId && p.name.toLowerCase() === name.toLowerCase());
+    if (dup){ periodErrorEl.textContent = 'Ya existe un período con el nombre "' + dup.name + '". Elegí otro nombre.'; periodNameInput.focus(); return; }
+    const prev = editingPeriodId ? list.find(p => p.id === editingPeriodId) : null;
+    const oldName = prev ? prev.name : '';
+    const prevWasActive = !!(prev && state.periodMode === 'range' && state.range && (state.rangeId === prev.id || state.rangeName === prev.name));
+    pushUndo();
+    let savedId, saved;
+    if (prev){
+      prev.name = name;
+      if (isMonthly){
+        prev.type = 'monthly';
+        prev.fromDay = fromDay; prev.toDay = toDay;
+        delete prev.from; delete prev.to;
+      } else {
+        prev.type = 'fixed';
+        prev.from = f; prev.to = t;
+        delete prev.fromDay; delete prev.toDay;
+      }
+      savedId = prev.id; saved = prev;
+    } else {
+      saved = isMonthly
+        ? { id: uid(), name, type: 'monthly', fromDay, toDay }
+        : { id: uid(), name, type: 'fixed', from: f, to: t };
+      list.push(saved);
+      savedId = saved.id;
+    }
+    // si el período editado es el que está en uso en la grilla, actualizar nombre y fechas
+    if (prevWasActive && state.periodMode === 'range' && state.range){
+      state.rangeName = name;
+      state.rangeId = savedId;
+      if (isMonthly){
+        const r = recurringRange(saved, state.year, state.month);
+        if (r){ state.range = r; const d = dateFromIso(r.to); state.year = d.getFullYear(); state.month = d.getMonth() + 1; }
+      } else {
+        state.range = { from: f, to: t };
+        const d = dateFromIso(t); state.year = d.getFullYear(); state.month = d.getMonth() + 1;
+      }
+    } else if (prev && state.periodMode === 'range' && state.rangeName === oldName){
+      state.rangeName = name;
+    }
+    const refT = todayYM();
+    if (prev && draftPeriodId === savedId && draftMode === 'range'){
+      const rr = periodRangeFor(saved, refT.y, refT.m);
+      if (rr){ cfgFrom.value = rr.from; cfgTo.value = rr.to; }
+    }
+    if (!prev){
+      draftPeriodId = savedId;
+      draftMode = 'range';
+      const rr = periodRangeFor(saved, refT.y, refT.m);
+      if (rr){ cfgFrom.value = rr.from; cfgTo.value = rr.to; }
+    }
+    saveNow();
+    renderPeriodList();
+    syncConfigMode();
+    updateCfgSpan();
+    closePeriodModal();
+    render();
+    toast(prev ? 'Período actualizado' : 'Período guardado');
+  }
+
+  function syncDraftPeriod(){
+    const p = (state.periods || []).find(x => x.id === draftPeriodId);
+    if (!p || !periodMatchesRange(p, { from: cfgFrom.value, to: cfgTo.value })){
+      draftPeriodId = null;
+      renderPeriodList();
+    }
+  }
+
+  function usePeriod(id){
+    const p = (state.periods || []).find(x => x.id === id);
+    if (!p) return;
+    let r = null;
+    if (p.type === 'monthly'){
+      const t = todayYM();
+      r = recurringRange(p, t.y, t.m);
+    } else {
+      r = { from: p.from, to: p.to };
+    }
+    if (!r){ cfgError.textContent = 'No se pudo calcular el período para este mes.'; return; }
+    draftPeriodId = p.id;
+    draftMode = 'range';
+    cfgFrom.value = r.from;
+    cfgTo.value = r.to;
+    cfgError.textContent = '';
+    syncConfigMode();
+    updateCfgSpan();
+    renderPeriodList();
+  }
+
+  function removePeriod(id){
+    const list = state.periods || [];
+    const p = list.find(x => x.id === id);
+    if (!p) return;
+    if (!confirm('¿Quitar el período "' + p.name + '"? Los turnos cargados no se borran.')) return;
+    pushUndo();
+    state.periods = list.filter(x => x.id !== id);
+    if (draftPeriodId === id) draftPeriodId = null;
+    if (state.periodMode === 'range' && state.range && (state.rangeId === p.id || (state.rangeName === p.name && periodMatchesRange(p, state.range)))){
+      state.rangeName = null;
+      state.rangeId = null;
+    }
+    saveNow();
+    renderPeriodList();
+    render();
+    toast('Período quitado');
+  }
+
   function monthDefaultRange(){
     const y = state.year, m = state.month;
     const last = new Date(y, m, 0).getDate();
@@ -2802,7 +3341,9 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     if (!gridReportModal.hidden) closeGridReport();
     if (!execSummaryModal.hidden) closeExecSummary();
     if (!authModal.hidden) return;
+    if (!periodModal.hidden) closePeriodModal();
     draftMode = state.periodMode;
+    draftPeriodId = activePeriodId();
     cfgError.textContent = '';
     const r = (state.periodMode === 'range' && state.range) ? state.range : monthDefaultRange();
     cfgFrom.value = r.from;
@@ -2816,6 +3357,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     syncConfigMode();
     updateCfgSpan();
     refreshCodePreview();
+    renderPeriodList();
     cfgModal.hidden = false;
     document.body.classList.add('modal-open');
   }
@@ -2898,10 +3440,18 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     if (draftMode === 'range'){
       state.periodMode = 'range';
       state.range = newRange;
+      let matched = draftPeriodId ? (state.periods || []).find(p => p.id === draftPeriodId) : null;
+      if (!matched || !periodMatchesRange(matched, newRange)){
+        matched = (state.periods || []).find(p => periodMatchesRange(p, newRange)) || null;
+      }
+      state.rangeName = matched ? matched.name : null;
+      state.rangeId = matched ? matched.id : null;
       const d = dateFromIso(newRange.to);
       state.year = d.getFullYear(); state.month = d.getMonth() + 1;
     } else {
       state.periodMode = 'month';
+      state.rangeName = null;
+      state.rangeId = null;
     }
     saveNow();
     render();
@@ -2916,9 +3466,11 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     cfgFrom.value = prev.getFullYear() + '-' + pad(prev.getMonth()+1) + '-' + pad(prev.getDate());
     cfgTo.value = anchor.getFullYear() + '-' + pad(anchor.getMonth()+1) + '-' + pad(anchor.getDate());
     draftMode = 'range';
+    draftPeriodId = null;
     syncConfigMode();
     updateCfgSpan();
     refreshCodePreview();
+    renderPeriodList();
     cfgError.textContent = '';
   }
 
@@ -2932,8 +3484,48 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     updateCfgSpan();
   }));
   $('#cfgPreset28').addEventListener('click', preset28);
-  cfgFrom.addEventListener('input', () => { updateCfgSpan(); cfgError.textContent = ''; });
-  cfgTo.addEventListener('input', () => { updateCfgSpan(); cfgError.textContent = ''; });
+  $('#cfgAddPeriod').addEventListener('click', () => openPeriodModal(null));
+  $('#cfgPeriodList').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const row = btn.closest('.period-row');
+    if (!row) return;
+    const id = row.dataset.id;
+    const act = btn.dataset.act;
+    if (act === 'use') usePeriod(id);
+    else if (act === 'edit'){ const p = (state.periods || []).find(x => x.id === id); if (p) openPeriodModal(p); }
+    else if (act === 'del') removePeriod(id);
+  });
+  $('#periodClose').addEventListener('click', closePeriodModal);
+  $('#periodCancel').addEventListener('click', closePeriodModal);
+  $('#periodSave').addEventListener('click', savePeriodModal);
+  periodModal.addEventListener('pointerdown', (e) => { if (e.target === periodModal) closePeriodModal(); });
+  periodModal.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT'){ e.preventDefault(); savePeriodModal(); }
+  });
+  periodNameInput.addEventListener('input', () => { periodErrorEl.textContent = ''; });
+  periodFromInput.addEventListener('input', () => { syncPeriodSpan(); periodErrorEl.textContent = ''; });
+  periodToInput.addEventListener('input', () => { syncPeriodSpan(); periodErrorEl.textContent = ''; });
+  periodTypeSeg.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-type]');
+    if (!b) return;
+    periodDraftType = b.dataset.type === 'monthly' ? 'monthly' : 'fixed';
+    if (periodDraftType === 'fixed' && !isValidRangeDates(periodFromInput.value, periodToInput.value)){
+      let f = cfgFrom.value, t = cfgTo.value;
+      if (!isValidRangeDates(f, t)){ const r = monthDefaultRange(); f = r.from; t = r.to; }
+      periodFromInput.value = f; periodToInput.value = t;
+    }
+    if (periodDraftType === 'monthly'){
+      if (!/^\d+$/.test(periodFromDayInput.value || '')) periodFromDayInput.value = '20';
+      if (!/^\d+$/.test(periodToDayInput.value || '')) periodToDayInput.value = '20';
+    }
+    periodErrorEl.textContent = '';
+    syncPeriodTypeUI();
+  });
+  periodFromDayInput.addEventListener('input', () => { syncPeriodSpan(); periodErrorEl.textContent = ''; });
+  periodToDayInput.addEventListener('input', () => { syncPeriodSpan(); periodErrorEl.textContent = ''; });
+  cfgFrom.addEventListener('input', () => { updateCfgSpan(); cfgError.textContent = ''; if (draftPeriodId) syncDraftPeriod(); });
+  cfgTo.addEventListener('input', () => { updateCfgSpan(); cfgError.textContent = ''; if (draftPeriodId) syncDraftPeriod(); });
   $('#cfgNightStart').addEventListener('input', refreshCodePreview);
   $('#cfgNightEnd').addEventListener('input', refreshCodePreview);
   $('#cfgCodeRows').addEventListener('input', (e) => {
@@ -3344,7 +3936,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const cal = currentCalendar();
     const data = execSummaryData(cal);
     const t = data.totals;
-    const scope = state.periodMode === 'range' ? 'rango personalizado' : 'mes';
+    const scope = state.periodMode === 'range' ? (state.rangeName ? 'período ' + esc(state.rangeName) : 'rango personalizado') : 'mes';
     execSummaryLead.innerHTML = 'Período: <b>' + esc(visibleRangeLabel(cal)) + '</b> · ' + scope +
       ' · Nocturno: ' + esc(state.nightStart) + ' a ' + esc(state.nightEnd) +
       '. El resumen usa el período que estás viendo y ordena a las personas de mayor a menor por horas totales.';
@@ -4152,6 +4744,8 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     if (isFullMonth){
       state.periodMode = 'month';
       state.range = null;
+      state.rangeName = null;
+      state.rangeId = null;
       state.year = Number(sel.from.slice(0, 4));
       state.month = Number(sel.from.slice(5, 7));
     } else {
@@ -4161,6 +4755,9 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       }
       state.periodMode = 'range';
       state.range = { from: sel.from, to: sel.to };
+      const selMeta = periodMetaForRange(state.range, null);
+      state.rangeName = selMeta.name || null;
+      state.rangeId = selMeta.id || null;
       const d = dateFromIso(sel.to);
       state.year = d.getFullYear();
       state.month = d.getMonth() + 1;
@@ -4261,13 +4858,13 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
 
   function exportSheetTitle(cal, period){
     if (period && period.range && period.range.from && period.range.to){
-      return 'GRILLA DE TURNO GUARDIA · ' + formatDmy(period.range.from) + ' al ' + formatDmy(period.range.to);
+      return 'GRILLA DE TURNO GUARDIA · ' + rangeLabelWithName(period.range.from, period.range.to);
     }
     if (period && period.year && period.month){
       return 'GRILLA DE TURNO GUARDIA · ' + MONTH_NAMES[period.month-1].toUpperCase() + ' ' + period.year;
     }
     if (state.periodMode === 'range' && state.range){
-      return 'GRILLA DE TURNO GUARDIA · ' + formatDmy(cal.days[0].iso) + ' al ' + formatDmy(cal.days[cal.days.length-1].iso);
+      return 'GRILLA DE TURNO GUARDIA · ' + rangeLabelWithName(cal.days[0].iso, cal.days[cal.days.length-1].iso);
     }
     return 'GRILLA DE TURNO GUARDIA · ' + MONTH_NAMES[state.month-1].toUpperCase() + ' ' + state.year;
   }
@@ -4305,6 +4902,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const opts = options || {};
     const cal = opts.cal || currentCalendar();
     const days = cal.days;
+    const emps = (opts.state && Array.isArray(opts.state.employees)) ? opts.state.employees : (state.employees || []);
     const wb = new ExcelJS.Workbook();
     wb.creator = 'Grilla de Turno Guardia';
     wb.created = new Date();
@@ -4370,7 +4968,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const firstEmpRow = row;
     const timeCodeList = timeCodes().concat(['F','0','VAC']);
     const timeCodeCsv = timeCodeList.join(',');
-    for (const emp of state.employees){
+    for (const emp of emps){
       const r1 = row, r2 = row + 1;
       ws.mergeCells(r1, 1, r2, 1);
       for (const rr of [r1, r2]){
@@ -4418,7 +5016,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       row += 2;
     }
 
-    if (!state.employees.length){
+    if (!emps.length){
       ws.getCell(firstEmpRow, 1).value = 'Sin personas en la grilla';
       ws.getCell(firstEmpRow, 1).font = { name: 'Arial', size: 10, italic: true, color: { argb: MUTED } };
     }
@@ -4695,7 +5293,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const opts = options || {};
     const cal = opts.cal || currentCalendar();
     const days = cal.days;
-    const emps = state.employees;
+    const emps = (opts.state && Array.isArray(opts.state.employees)) ? opts.state.employees : (state.employees || []);
     const pageW = (days.length > 40 || emps.length > 10) ? 1190.55 : 841.89;
     const pageH = (days.length > 40 || emps.length > 10) ? 841.89 : 595.28;
     const margin = 22;
@@ -4913,16 +5511,18 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   }
 
   /* ---------- informe de grilla por período ---------- */
-  function gridPeriodHasData(from, to){
-    return state.employees.some(emp => Object.keys(emp.days || {}).some(date => {
+  function gridPeriodHasData(from, to, emps){
+    const list = emps || state.employees || [];
+    return list.some(emp => Object.keys(emp.days || {}).some(date => {
       if (date < from || date > to) return false;
       const rec = emp.days[date];
       return !!(rec && (rec.t || rec.c));
     }));
   }
 
-  function gridMonthHasData(key){
-    return state.employees.some(emp => Object.keys(emp.days || {}).some(date => {
+  function gridMonthHasData(key, emps){
+    const list = emps || state.employees || [];
+    return list.some(emp => Object.keys(emp.days || {}).some(date => {
       if (!date.startsWith(key)) return false;
       const rec = emp.days[date];
       return !!(rec && (rec.t || rec.c));
@@ -4932,6 +5532,33 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   function visibleGridMonthKey(){
     if (state.periodMode === 'range' && state.range) return state.range.to.slice(0, 7);
     return state.year + '-' + pad(state.month);
+  }
+
+  function gridReportEmployees(){
+    const all = state.employees || [];
+    return all.filter(e => gridReportEmpIds && gridReportEmpIds.has(e.id));
+  }
+
+  function renderGridReportEmployees(){
+    if (!gridReportEmpList) return;
+    const all = state.employees || [];
+    if (!all.length){
+      gridReportEmpList.innerHTML = '<span class="cfg-hint">No hay personas en la grilla.</span>';
+      gridReportEmpHint.textContent = '';
+      gridReportEmpAll.classList.remove('on');
+      gridReportEmpNone.classList.remove('on');
+      return;
+    }
+    gridReportEmpList.innerHTML = all.map(emp => {
+      const on = gridReportEmpIds.has(emp.id);
+      return '<button type="button" class="emp-chip' + (on ? ' active' : '') + '" data-id="' + esc(emp.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(emp.name) + '"><span>' + esc(emp.name) + '</span></button>';
+    }).join('');
+    const n = all.filter(e => gridReportEmpIds.has(e.id)).length;
+    gridReportEmpHint.textContent = n === all.length
+      ? (n === 1 ? 'Se exporta el único empleado (1).' : 'Se exportan todos los empleados (' + n + ').')
+      : (n === 0 ? 'No hay empleados seleccionados.' : (n === 1 ? 'Se exporta 1 de ' + all.length + ' empleados.' : 'Se exportan ' + n + ' de ' + all.length + ' empleados.'));
+    gridReportEmpAll.classList.toggle('on', n === all.length);
+    gridReportEmpNone.classList.toggle('on', n === 0);
   }
 
   function currentGridReportSelection(){
@@ -4949,10 +5576,11 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
         return { valid: false, error: 'El informe de grilla admite hasta ' + RANGE_LIMITS.maxDays + ' días (elegiste ' + span + ').' };
       }
       const cal = buildCalendarRange(from, to);
+      const emps = gridReportEmployees();
       return {
         valid: true, mode: 'custom', key: from + '_' + to, fileKey: from + '_' + to,
         from, to, span, cal, title: exportSheetTitle(cal, { range: { from, to } }),
-        hasData: gridPeriodHasData(from, to)
+        employees: emps, hasData: gridPeriodHasData(from, to, emps)
       };
     }
     const key = gridReportMonth.value;
@@ -4960,10 +5588,11 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const [y, m] = key.split('-').map(Number);
     if (!(m >= 1 && m <= 12)) return { valid: false, error: 'Elegí un mes para exportar.' };
     const cal = buildCalendarMonth(y, m);
+    const emps = gridReportEmployees();
     return {
       valid: true, mode: 'month', key, fileKey: key, y, m, cal,
       title: exportSheetTitle(cal, { year: y, month: m }),
-      hasData: gridMonthHasData(key),
+      employees: emps, hasData: gridMonthHasData(key, emps),
       span: cal.days.filter(d => d.inMonth).length
     };
   }
@@ -4978,6 +5607,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     }
     if (gridReportMonthRow) gridReportMonthRow.hidden = gridReportMode !== 'month';
     if (gridReportCustomRow) gridReportCustomRow.hidden = gridReportMode !== 'custom';
+    renderGridReportEmployees();
     const sel = currentGridReportSelection();
     if (!sel.valid){
       gridReportError.textContent = sel.error || 'Elegí un período para exportar.';
@@ -4987,9 +5617,11 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       gridReportViewGrid.disabled = true;
       return;
     }
-    gridReportError.textContent = '';
-    gridReportXlsx.disabled = false;
-    gridReportPdf.disabled = false;
+    const selEmps = sel.employees || [];
+    const noEmps = selEmps.length === 0;
+    gridReportError.textContent = noEmps ? 'Elegí al menos un empleado para exportar.' : '';
+    gridReportXlsx.disabled = noEmps;
+    gridReportPdf.disabled = noEmps;
     gridReportViewGrid.disabled = false;
     const dayCount = sel.mode === 'month' ? sel.cal.days.filter(d => d.inMonth).length : sel.span;
     const dayLabel = sel.mode === 'month' ? 'días del mes' : (dayCount === 1 ? 'día del período' : 'días del período');
@@ -4997,10 +5629,15 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const dataText = sel.mode === 'month'
       ? (sel.hasData ? 'Este mes tiene turnos cargados.' : 'Este mes no tiene turnos cargados; la grilla se exporta vacía.')
       : (sel.hasData ? 'Este período tiene turnos cargados.' : 'Este período no tiene turnos cargados; la grilla se exporta vacía.');
+    const totalEmps = (state.employees || []).length;
+    const empCountText = selEmps.length === totalEmps ? totalEmps + ' empleados' : selEmps.length + ' de ' + totalEmps + ' empleados';
+    const empNames = selEmps.length ? selEmps.map(e => e.name).join(', ') : 'ninguno';
     gridReportPreview.innerHTML =
       '<b>' + esc(sel.title) + '</b>' +
-      '<span>' + dayCount + ' ' + dayLabel + ' · ' + colCount + ' columnas de calendario · ' + state.employees.length + ' empleados</span>' +
+      '<span>' + dayCount + ' ' + dayLabel + ' · ' + colCount + ' columnas de calendario · ' + empCountText + '</span>' +
+      '<span>Incluye: ' + esc(empNames) + '</span>' +
       '<span>' + dataText + '</span>';
+    if (noEmps) gridReportPreview.innerHTML += '<span>Elegí al menos un empleado para poder exportar.</span>';
   }
 
   function openGridReport(){
@@ -5047,6 +5684,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       gridReportFrom.value = mr ? mr.from : '';
       gridReportTo.value = mr ? mr.to : '';
     }
+    gridReportEmpIds = new Set((state.employees || []).map(e => e.id));
     gridReportModal.hidden = false;
     document.body.classList.add('modal-open');
     renderGridReport();
@@ -5058,14 +5696,15 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   }
 
   function gridReportExportState(sel){
+    const emps = Array.isArray(sel.employees) ? sel.employees : (state.employees || []);
     if (sel.mode === 'custom'){
       const d = dateFromIso(sel.to);
       return Object.assign({}, state, {
         periodMode: 'range', range: { from: sel.from, to: sel.to },
-        year: d.getFullYear(), month: d.getMonth() + 1
+        year: d.getFullYear(), month: d.getMonth() + 1, employees: emps
       });
     }
-    return Object.assign({}, state, { periodMode: 'month', range: null, year: sel.y, month: sel.m });
+    return Object.assign({}, state, { periodMode: 'month', range: null, year: sel.y, month: sel.m, employees: emps });
   }
 
   async function exportGridReportXlsx(){
@@ -5087,7 +5726,8 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const sel = currentGridReportSelection();
     if (!sel.valid){ renderGridReport(); return; }
     try {
-      const bytes = buildPdfBytes({ cal: sel.cal, title: sel.title });
+      const exportState = gridReportExportState(sel);
+      const bytes = buildPdfBytes({ cal: sel.cal, title: sel.title, state: exportState });
       downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'grilla-guardia-' + sel.fileKey + '.pdf');
       toast('Grilla exportada');
     } catch(err){
@@ -5102,6 +5742,8 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     if (sel.mode === 'month' && YEARS.includes(sel.y)){
       state.periodMode = 'month';
       state.range = null;
+      state.rangeName = null;
+      state.rangeId = null;
       state.year = sel.y;
       state.month = sel.m;
     } else {
@@ -5110,6 +5752,9 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       const d = dateFromIso(r.to);
       state.periodMode = 'range';
       state.range = r;
+      const rMeta = periodMetaForRange(r, null);
+      state.rangeName = rMeta.name || null;
+      state.rangeId = rMeta.id || null;
       state.year = d.getFullYear();
       state.month = d.getMonth() + 1;
     }
@@ -5132,7 +5777,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   }
 
   function syncModalOpen(){
-    const any = [cfgModal, exportModal, shortcutsModal, authModal, reportModal, copyModal, gridReportModal, execSummaryModal].some(m => m && !m.hidden);
+    const any = [cfgModal, periodModal, exportModal, shortcutsModal, authModal, reportModal, copyModal, gridReportModal, execSummaryModal].some(m => m && !m.hidden);
     document.body.classList.toggle('modal-open', any);
   }
 
@@ -5209,9 +5854,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   yearSelect.addEventListener('change', () => { if (state.periodMode === 'range') return; state.year = Number(yearSelect.value); saveNow(); render(); });
   prevBtn.addEventListener('click', () => {
     if (state.periodMode === 'range'){
-      const r = getShiftedRange(-1); if (!r) return;
-      state.range = r;
-      const d = dateFromIso(r.to); state.year = d.getFullYear(); state.month = d.getMonth() + 1;
+      if (!shiftRangeStep(-1)) return;
       saveNow(); render(); return;
     }
     if (state.month === 1){
@@ -5221,9 +5864,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   });
   nextBtn.addEventListener('click', () => {
     if (state.periodMode === 'range'){
-      const r = getShiftedRange(1); if (!r) return;
-      state.range = r;
-      const d = dateFromIso(r.to); state.year = d.getFullYear(); state.month = d.getMonth() + 1;
+      if (!shiftRangeStep(1)) return;
       saveNow(); render(); return;
     }
     if (state.month === 12){
@@ -5235,8 +5876,16 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     let y = new Date().getFullYear(), m = new Date().getMonth() + 1;
     if (!YEARS.includes(y)){ y = YEARS[YEARS.length-1]; m = 12; }
     state.periodMode = 'month';
+    state.rangeName = null;
+    state.rangeId = null;
     state.year = y; state.month = m;
     saveNow(); render();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (!cfgModal.hidden || !periodModal.hidden || !exportModal.hidden || !authModal.hidden) return;
+    if (syncRecurringPeriodToToday()){ saveNow(); render(); }
   });
 
   $('#printBtn').addEventListener('click', () => {
@@ -5284,6 +5933,22 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       gridReportMode = next;
       renderGridReport();
     });
+  });
+  gridReportEmpList.addEventListener('click', (e) => {
+    const chip = e.target.closest('.emp-chip');
+    if (!chip) return;
+    const id = chip.dataset.id;
+    if (gridReportEmpIds.has(id)) gridReportEmpIds.delete(id);
+    else gridReportEmpIds.add(id);
+    renderGridReport();
+  });
+  gridReportEmpAll.addEventListener('click', () => {
+    gridReportEmpIds = new Set((state.employees || []).map(e => e.id));
+    renderGridReport();
+  });
+  gridReportEmpNone.addEventListener('click', () => {
+    gridReportEmpIds = new Set();
+    renderGridReport();
   });
   gridReportMonth.addEventListener('change', renderGridReport);
   gridReportFrom.addEventListener('change', renderGridReport);
@@ -5399,6 +6064,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape'){
       if (!authModal.hidden){ fbCloseAuth(); return; }
+      if (!periodModal.hidden){ closePeriodModal(); return; }
       if (!cfgModal.hidden){ closeConfig(); return; }
       if (!exportModal.hidden){ closeExport(); return; }
       if (!shortcutsModal.hidden){ closeShortcuts(); return; }
