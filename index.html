@@ -188,6 +188,50 @@
   }
   .sel-cancel:hover{border-color:var(--ink); color:var(--ink)}
 
+  /* ---------- turno de hoy ---------- */
+  .today-shift-modal{max-width:560px}
+  .today-shift-date{margin:0; font-size:13px; font-weight:700; letter-spacing:.03em; color:var(--ink)}
+  .today-shift-date .ts-hol{display:inline-block; margin-left:6px; padding:2px 8px; border-radius:999px; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; background:var(--hl); color:var(--ink)}
+  .today-shift-scope{margin:4px 0 0; font-size:10.5px; color:var(--ink-2)}
+  .today-shift-scope[hidden]{display:none}
+  .today-shift-list{display:grid; gap:7px}
+  .today-shift-item{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:9px 12px; border:1px solid #e7ddd0; border-radius:10px; background:#fffdf8;
+  }
+  .today-shift-item.off{background:#faf7f2}
+  .today-shift-who{display:flex; align-items:center; gap:7px; min-width:0}
+  .today-shift-name{font-size:12.5px; font-weight:700; color:var(--ink); overflow-wrap:anywhere}
+  .ts-tag{
+    font-size:8.5px; font-weight:700; letter-spacing:.08em; padding:2px 6px; border-radius:999px;
+    background:#eee5d8; color:var(--ink-2); border-left:3px solid var(--sigla,#c9b9a5);
+  }
+  .today-shift-tags{display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end}
+  .ts-badge{
+    display:inline-flex; align-items:baseline; gap:5px; padding:5px 9px; border-radius:9px;
+    font-size:12px; font-weight:700; letter-spacing:.02em; white-space:nowrap; border:1px solid transparent;
+  }
+  .ts-badge small{font-size:9.5px; font-weight:600; opacity:.82; letter-spacing:.01em}
+  .ts-badge.on{background:var(--ink); color:#ffffff; border-color:var(--ink)}
+  .ts-badge.off{background:#f1e9dc; color:var(--ink-2); border-color:#e2d6c4}
+  .today-shift-empty{margin:0; padding:14px; border:1px dashed #d8cbb8; border-radius:10px; font-size:11.5px; color:var(--ink-2); text-align:center}
+  .today-shift-foot{font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+
+  /* ---------- alertas ---------- */
+  .alerts-modal{max-width:560px}
+  .alerts-toggles{display:grid; gap:8px}
+  .alerts-test-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .alerts-status{margin:0; font-size:10.5px; line-height:1.5; color:var(--ink-2)}
+  .alerts-status.warn{color:#8a4e2d}
+  html[data-theme="dark"] .today-shift-item{background:#1c1c1c; border-color:#333333}
+  html[data-theme="dark"] .today-shift-item.off{background:#181818}
+  html[data-theme="dark"] .ts-tag{background:#2a2a2a; color:#d6d6d6}
+  html[data-theme="dark"] .ts-badge.on{background:var(--hl); color:var(--on-hl); border-color:var(--hl)}
+  html[data-theme="dark"] .ts-badge.off{background:#242424; color:#cfcfcf; border-color:#3d3d3d}
+  html[data-theme="dark"] .today-shift-empty{border-color:#3d3d3d; color:#cfcfcf}
+  html[data-theme="dark"] .today-shift-date .ts-hol{background:#2b2b2b; color:#f0e6c8}
+  html[data-theme="dark"] .alerts-status.warn{color:#e0a37a}
+
   /* ---------- filtro en pantalla por sigla ---------- */
   .grid-filter-bar{
     display:flex; flex-wrap:wrap; align-items:center; gap:7px 11px;
@@ -1331,6 +1375,8 @@
     <button class="btn" id="printBtn" type="button">Imprimir</button>
     <button class="btn" id="exportBtn" type="button" aria-haspopup="dialog" title="Exportar como Excel, PDF o JSON">Exportar</button>
     <label class="btn" id="importBtn" title="Abrir un Excel (.xlsx) exportado desde esta grilla">Importar<input type="file" id="importInput" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.json,application/json" hidden></label>
+    <button class="btn" id="todayShiftBtn" type="button" title="Ver solo los turnos de hoy">Turno de hoy</button>
+    <button class="btn" id="alertsBtn" type="button" title="Configurar avisos automáticos cuando cambie la grilla">Alertas</button>
     <button class="btn" id="notesBtn" type="button" title="Notas y comentarios por celda, persona o día">Notas</button>
     <button class="btn" id="auditBtn" type="button" title="Historial de cambios y versiones anteriores">Historial</button>
     <button class="btn" id="shareBtn" type="button" title="Copiar enlace público de solo lectura">Compartir</button>
@@ -1784,6 +1830,57 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="todayShiftModal" hidden>
+  <div class="modal today-shift-modal" role="dialog" aria-modal="true" aria-labelledby="todayShiftTitle">
+    <div class="modal-head">
+      <h2 id="todayShiftTitle">Turno de hoy</h2>
+      <button type="button" class="modal-close" id="todayShiftClose" aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <p class="today-shift-date" id="todayShiftDate"></p>
+        <p class="today-shift-scope" id="todayShiftNote" hidden></p>
+      </div>
+      <div class="today-shift-list" id="todayShiftList" role="list"></div>
+    </div>
+    <div class="modal-foot report-foot">
+      <span class="today-shift-foot" id="todayShiftFoot"></span>
+      <span class="report-foot-spacer"></span>
+      <button type="button" class="btn" id="todayShiftGoBtn">Ir a hoy en la grilla</button>
+      <button type="button" class="btn primary" id="todayShiftOk">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="alertsModal" hidden>
+  <div class="modal alerts-modal" role="dialog" aria-modal="true" aria-labelledby="alertsTitle">
+    <div class="modal-head">
+      <h2 id="alertsTitle">Alertas de cambios</h2>
+      <button type="button" class="modal-close" id="alertsClose" aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="cfg-help">Cuando alguien autorizado cambie la grilla, la página lo detecta sola (revisa los cambios cada 15 segundos mientras está abierta) y te avisa. No hace falta que estés editando.</p>
+      <div class="alerts-toggles">
+        <label class="copy-choice"><input type="checkbox" id="alertsEnabled"><span><b>Avisarme cuando cambie la grilla</b><small>Activa las alertas automáticas en este dispositivo.</small></span></label>
+        <label class="copy-choice"><input type="checkbox" id="alertsOnlyMine"><span><b>Solo cambios de mi grilla</b><small>Avisa únicamente cuando el cambio es de la persona elegida en «Grilla individual».</small></span></label>
+        <label class="copy-choice"><input type="checkbox" id="alertsBrowser"><span><b>Notificación del navegador</b><small>Muestra un aviso del sistema aunque estés en otra pestaña o en la app instalada.</small></span></label>
+        <label class="copy-choice"><input type="checkbox" id="alertsSound"><span><b>Aviso sonoro</b><small>Reproduce un sonido corto al detectar el cambio.</small></span></label>
+      </div>
+      <p class="alerts-status" id="alertsStatus"></p>
+      <div class="alerts-test-row">
+        <button type="button" class="btn" id="alertsTest">Probar aviso</button>
+        <span class="cfg-hint">El aviso en pantalla siempre aparece; el del navegador y el sonido dependen de lo que dejes tildado arriba.</span>
+      </div>
+      <p class="cfg-error" id="alertsError" role="alert"></p>
+    </div>
+    <div class="modal-foot">
+      <span class="report-foot-spacer"></span>
+      <button type="button" class="btn" id="alertsClose2">Cerrar</button>
+      <button type="button" class="btn primary" id="alertsSave">Guardar</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="notesModal" hidden>
   <div class="modal notes-modal" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
     <div class="modal-head"><h2 id="notesTitle">Notas y comentarios <span class="notes-total" id="notesTotal"></span></h2><button type="button" class="modal-close" id="notesClose" aria-label="Cerrar">×</button></div>
@@ -2119,6 +2216,8 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   const notesBtn = $('#notesBtn'), auditBtn = $('#auditBtn'), shareBtn = $('#shareBtn'), installBtn = $('#installBtn');
   const notesModal = $('#notesModal'), notesClose = $('#notesClose'), notesLead = $('#notesLead'), notesTotal = $('#notesTotal'), noteEmpWrap = $('#noteEmpWrap'), noteEmp = $('#noteEmp'), noteDateWrap = $('#noteDateWrap'), noteDate = $('#noteDate'), noteRowWrap = $('#noteRowWrap'), noteRow = $('#noteRow'), noteText = $('#noteText'), noteError = $('#noteError'), noteDelete = $('#noteDelete'), noteSave = $('#noteSave'), notesList = $('#notesList'), notesScopeBtns = document.querySelectorAll('[data-nscope]');
   const auditModal = $('#auditModal'), auditClose = $('#auditClose'), auditList = $('#auditList'), versionList = $('#versionList');
+  const todayShiftBtn = $('#todayShiftBtn'), todayShiftModal = $('#todayShiftModal'), todayShiftClose = $('#todayShiftClose'), todayShiftOk = $('#todayShiftOk'), todayShiftGoBtn = $('#todayShiftGoBtn'), todayShiftDate = $('#todayShiftDate'), todayShiftList = $('#todayShiftList'), todayShiftNote = $('#todayShiftNote'), todayShiftFoot = $('#todayShiftFoot');
+  const alertsBtn = $('#alertsBtn'), alertsModal = $('#alertsModal'), alertsClose = $('#alertsClose'), alertsClose2 = $('#alertsClose2'), alertsSave = $('#alertsSave'), alertsTest = $('#alertsTest'), alertsEnabled = $('#alertsEnabled'), alertsOnlyMine = $('#alertsOnlyMine'), alertsBrowser = $('#alertsBrowser'), alertsSound = $('#alertsSound'), alertsError = $('#alertsError'), alertsStatus = $('#alertsStatus');
   const lockNoteEl = $('#lockNote');
 
   const THEME_KEY = 'grilla-turno-guardia-theme-v2';
@@ -2334,6 +2433,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
 
   let statMap = {};
   let state = loadState() || freshState();
+  applyCurrentMonthView();
   let auditBase = auditSnapshot(state);
   let lastUpdate = { at: state.updatedAt || '', by: state.updatedBy || '' };
   let auditLabelOverride = '';
@@ -2955,6 +3055,236 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     }
   }
 
+  /* ---------- mes en curso al abrir ---------- */
+  function applyCurrentMonthView(){
+    if (!state || state.periodMode === 'range') return false;
+    const now = new Date();
+    const y = now.getFullYear(), m = now.getMonth() + 1;
+    if (YEARS.indexOf(y) < 0) return false;
+    if (state.year === y && state.month === m) return false;
+    state.year = y; state.month = m;
+    return true;
+  }
+
+  /* ---------- turno de hoy ---------- */
+  const WD_FULL = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  function todayShiftCards(){
+    const iso = todayIsoStr();
+    return visibleGridEmployees().map(emp => {
+      const rec = emp.days[iso] || {};
+      const t = rec.t || ((rec.c === '0' || rec.c === 'F') ? 'F' : (emp.shift || 'M'));
+      const c = rec.c || '';
+      const works = (t === 'M' || t === 'N' || isTimeCode(c));
+      return { emp, t, c, works };
+    });
+  }
+  function todayShiftBadgeHtml(code, on){
+    const nm = codeName(code);
+    return '<span class="ts-badge ' + (on ? 'on' : 'off') + '">' + esc(code) + (nm ? '<small>' + esc(nm) + '</small>' : '') + '</span>';
+  }
+  function renderTodayShiftModal(){
+    if (!todayShiftModal) return;
+    const iso = todayIsoStr();
+    const dt = dateFromIso(iso);
+    const hols = HOL_BY_DATE[iso] || [];
+    const holBadge = hols.length ? '<span class="ts-hol">' + esc(hols.map(h => h.kind === 'feriado' ? 'Feriado: ' + h.name : 'No laborable: ' + h.name).join(' · ')) + '</span>' : '';
+    todayShiftDate.innerHTML = esc(WD_FULL[dt.getDay()]) + ' ' + dt.getDate() + ' de ' + esc(MONTH_NAMES[dt.getMonth()].toLowerCase()) + ' de ' + dt.getFullYear() + holBadge;
+    const emp = myGridEmployee();
+    const scope = gridPersonFilter && emp ? 'Mostrando solo tu grilla: ' + emp.name : (gridTagFilter ? 'Mostrando solo ' + gridTagFilter : '');
+    todayShiftNote.textContent = scope;
+    todayShiftNote.hidden = !scope;
+    const cards = todayShiftCards();
+    if (!cards.length){
+      todayShiftList.innerHTML = '<p class="today-shift-empty">No hay personas para mostrar en la grilla.</p>';
+    } else {
+      todayShiftList.innerHTML = cards.map(x => {
+        const tag = empTagOf(x.emp);
+        const tOn = (x.t === 'M' || x.t === 'N');
+        const cOn = isTimeCode(x.c);
+        return '<div class="today-shift-item' + (x.works ? '' : ' off') + '" role="listitem">' +
+          '<div class="today-shift-who"><span class="today-shift-name">' + esc(x.emp.name) + '</span>' +
+          (tag ? '<span class="ts-tag" style="--sigla:' + siglaColor(tag) + '">' + esc(tag) + '</span>' : '') + '</div>' +
+          '<div class="today-shift-tags">' + todayShiftBadgeHtml(x.t, tOn) + (x.c ? todayShiftBadgeHtml(x.c, cOn) : '') + '</div>' +
+        '</div>';
+      }).join('');
+    }
+    const workCount = cards.filter(x => x.works).length;
+    todayShiftFoot.textContent = cards.length ? (workCount + ' de ' + cards.length + (cards.length === 1 ? ' trabaja hoy' : ' trabajan hoy')) : '';
+  }
+  function closeTodayShiftModal(){ if (todayShiftModal) todayShiftModal.hidden = true; syncModalOpen(); }
+  function openTodayShiftModal(){
+    if (!todayShiftModal) return;
+    if (!popover.hidden) closePopover();
+    [cfgModal, periodModal, exportModal, shortcutsModal, reportModal, copyModal, gridReportModal, execSummaryModal, authModal, notesModal, auditModal, alertsModal].forEach(m => { if (m) m.hidden = true; });
+    renderTodayShiftModal();
+    todayShiftModal.hidden = false;
+    document.body.classList.add('modal-open');
+  }
+
+  /* ---------- alertas automáticas de cambios ---------- */
+  const ALERTS_KEY = STORAGE_KEY + '-alertas-v1';
+  let alertSettings = { enabled: false, onlyMine: false, browser: false, sound: true };
+  let alertAudioCtx = null;
+  function loadAlertSettings(){
+    try {
+      const raw = localStorage.getItem(ALERTS_KEY);
+      if (!raw) return;
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === 'object'){
+        alertSettings = { enabled: !!obj.enabled, onlyMine: !!obj.onlyMine, browser: !!obj.browser, sound: obj.sound !== false };
+      }
+    } catch(e){}
+  }
+  function saveAlertSettings(){
+    try { localStorage.setItem(ALERTS_KEY, JSON.stringify(alertSettings)); } catch(e){}
+  }
+  function alertSoundUnlock(){
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!alertAudioCtx) alertAudioCtx = new AC();
+      if (alertAudioCtx.state === 'suspended') alertAudioCtx.resume();
+    } catch(e){}
+  }
+  function alertSoundPlay(){
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!alertAudioCtx) alertAudioCtx = new AC();
+      if (alertAudioCtx.state === 'suspended') alertAudioCtx.resume();
+      const t0 = alertAudioCtx.currentTime;
+      [0, 0.17].forEach((off, idx) => {
+        const osc = alertAudioCtx.createOscillator();
+        const gain = alertAudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = idx ? 880 : 660;
+        gain.gain.setValueAtTime(0.0001, t0 + off);
+        gain.gain.exponentialRampToValueAtTime(0.11, t0 + off + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + off + 0.16);
+        osc.connect(gain); gain.connect(alertAudioCtx.destination);
+        osc.start(t0 + off); osc.stop(t0 + off + 0.18);
+      });
+    } catch(e){}
+  }
+  function alertBrowserShow(title, body){
+    try {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const n = new Notification(title, { body: body, tag: 'grilla-cambios', renotify: true });
+      setTimeout(() => { try { n.close(); } catch(e){} }, 9000);
+    } catch(e){}
+  }
+  function cellShiftDesc(rec){
+    const parts = [];
+    if (rec && rec.t) parts.push(rec.t);
+    if (rec && rec.c) parts.push(rec.c);
+    return parts.length ? parts.join(' / ') : 'sin turno';
+  }
+  function gridChangesBetween(prev, next){
+    const out = [];
+    if (!prev || !next) return out;
+    const pMap = new Map((prev.employees || []).map(e => [e.id, e]));
+    const nMap = new Map((next.employees || []).map(e => [e.id, e]));
+    (next.employees || []).forEach(e => {
+      const old = pMap.get(e.id);
+      if (!old){ out.push({ empId: e.id, text: e.name + ' se sumó a la grilla' }); return; }
+      if (old.name !== e.name) out.push({ empId: e.id, text: 'Nombre cambiado: ' + (old.name || '—') + ' → ' + e.name });
+      const dates = new Set([...Object.keys(old.days || {}), ...Object.keys(e.days || {})]);
+      dates.forEach(iso => {
+        const b = (old.days || {})[iso] || {};
+        const a = (e.days || {})[iso] || {};
+        if ((b.t || '') === (a.t || '') && (b.c || '') === (a.c || '')) return;
+        out.push({ empId: e.id, date: iso, text: e.name + ' · ' + formatDmy(iso) + ': ' + cellShiftDesc(b) + ' → ' + cellShiftDesc(a) });
+      });
+    });
+    (prev.employees || []).forEach(e => { if (!nMap.has(e.id)) out.push({ empId: e.id, text: e.name + ' salió de la grilla' }); });
+    return out;
+  }
+  function announceGridChanges(changes){
+    if (!alertSettings.enabled || !changes || !changes.length) return;
+    let list = changes;
+    if (alertSettings.onlyMine){
+      if (!gridPersonFilter) return;
+      list = changes.filter(c => c.empId === gridPersonFilter);
+    }
+    if (!list.length) return;
+    const head = list.length === 1 ? 'Cambió la grilla' : 'Cambios en la grilla (' + list.length + ')';
+    const detail = list.slice(0, 2).map(c => c.text).join(' · ') + (list.length > 2 ? ' · y ' + (list.length - 2) + ' más' : '');
+    toast(head + ': ' + detail);
+    if (alertSettings.sound) alertSoundPlay();
+    if (alertSettings.browser) alertBrowserShow(head, detail);
+  }
+  function alertPermissionLabel(){
+    if (typeof Notification === 'undefined') return 'Este navegador no admite notificaciones del sistema.';
+    if (Notification.permission === 'granted') return 'Notificaciones del navegador: permitidas.';
+    if (Notification.permission === 'denied') return 'Notificaciones del navegador: bloqueadas en este navegador.';
+    return 'Notificaciones del navegador: sin permiso (se pide al guardar).';
+  }
+  function fillAlertsForm(){
+    if (!alertsModal) return;
+    alertsEnabled.checked = !!alertSettings.enabled;
+    alertsOnlyMine.checked = !!alertSettings.onlyMine;
+    alertsBrowser.checked = !!alertSettings.browser;
+    alertsSound.checked = alertSettings.sound !== false;
+    const emp = myGridEmployee();
+    alertsOnlyMine.disabled = !emp;
+    alertsStatus.textContent = alertPermissionLabel() + (emp ? '' : ' · Elegí tu nombre en «Grilla individual» para avisar solo lo tuyo.');
+    alertsError.textContent = '';
+  }
+  function openAlertsModal(){
+    if (!alertsModal) return;
+    if (!popover.hidden) closePopover();
+    [cfgModal, periodModal, exportModal, shortcutsModal, reportModal, copyModal, gridReportModal, execSummaryModal, authModal, notesModal, auditModal, todayShiftModal].forEach(m => { if (m) m.hidden = true; });
+    fillAlertsForm();
+    alertsModal.hidden = false;
+    document.body.classList.add('modal-open');
+  }
+  function closeAlertsModal(){ if (alertsModal) alertsModal.hidden = true; syncModalOpen(); }
+  async function saveAlertsFromForm(){
+    if (!alertsModal) return;
+    alertsError.textContent = '';
+    const next = {
+      enabled: !!alertsEnabled.checked,
+      onlyMine: !!alertsOnlyMine.checked && !alertsOnlyMine.disabled,
+      browser: !!alertsBrowser.checked,
+      sound: !!alertsSound.checked
+    };
+    if (next.enabled && next.browser){
+      if (typeof Notification === 'undefined'){
+        next.browser = false;
+        alertsError.textContent = 'Este navegador no admite notificaciones del sistema.';
+      } else if (Notification.permission === 'denied'){
+        next.browser = false;
+        alertsError.textContent = 'El navegador tiene bloqueadas las notificaciones para esta página.';
+      } else if (Notification.permission !== 'granted'){
+        try {
+          const perm = await Notification.requestPermission();
+          if (perm !== 'granted'){
+            next.browser = false;
+            alertsError.textContent = 'No se dio permiso para las notificaciones. Se guarda solo el aviso en pantalla.';
+          }
+        } catch(e){
+          next.browser = false;
+          alertsError.textContent = 'No se pudo pedir permiso para las notificaciones.';
+        }
+      }
+    }
+    if (!next.enabled) next.browser = false;
+    if (next.sound) alertSoundUnlock();
+    alertSettings = next;
+    saveAlertSettings();
+    fillAlertsForm();
+    toast(!next.enabled ? 'Alertas desactivadas' : (next.browser ? 'Alertas activadas · con notificación del navegador' : 'Alertas activadas'));
+  }
+  function testAlert(){
+    const emp = myGridEmployee();
+    const head = 'Aviso de prueba';
+    const detail = emp ? 'Así te avisaremos cuando cambie la grilla de ' + emp.name + '.' : 'Así te avisaremos cuando cambie la grilla.';
+    toast(head + ': ' + detail);
+    if (alertsSound.checked) alertSoundPlay();
+    if (alertsBrowser.checked) alertBrowserShow(head, detail);
+    if (alertsBrowser.checked && (typeof Notification === 'undefined' || Notification.permission !== 'granted')) alertsStatus.textContent = alertPermissionLabel();
+  }
+
   /* ---------- filtro en pantalla por sigla ---------- */
   const TAG_PALETTE = ['#5a2f1c', '#8a4a12', '#6b5a14', '#8a1f1f', '#9a6a12', '#4f3322'];
   function siglaColor(tag){
@@ -3278,6 +3608,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     renderControls(cal);
     renderGridFilterBar();
     renderMyGridBar();
+    if (todayShiftModal && !todayShiftModal.hidden) renderTodayShiftModal();
     renderedTodayIso = todayIso;
     if (!popover.hidden) closePopover();
     buildBrushes();
@@ -7063,7 +7394,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   }
 
   function syncModalOpen(){
-    const any = [cfgModal, periodModal, exportModal, shortcutsModal, authModal, reportModal, copyModal, gridReportModal, execSummaryModal, notesModal, auditModal].some(m => m && !m.hidden);
+    const any = [cfgModal, periodModal, exportModal, shortcutsModal, authModal, reportModal, copyModal, gridReportModal, execSummaryModal, notesModal, auditModal, todayShiftModal, alertsModal].some(m => m && !m.hidden);
     document.body.classList.toggle('modal-open', any);
   }
 
@@ -7403,6 +7734,8 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape'){
+      if (!todayShiftModal.hidden){ closeTodayShiftModal(); return; }
+      if (!alertsModal.hidden){ closeAlertsModal(); return; }
       if (!notesModal.hidden){ closeNotesModal(); return; }
       if (!auditModal.hidden){ closeAuditModal(); return; }
       if (!authModal.hidden){ fbCloseAuth(); return; }
@@ -7420,7 +7753,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       return;
     }
     if (!canEdit) return;
-    if (!cfgModal.hidden || !exportModal.hidden || !shortcutsModal.hidden || !authModal.hidden || !reportModal.hidden || !copyModal.hidden || !gridReportModal.hidden || !execSummaryModal.hidden || !notesModal.hidden || !auditModal.hidden) return;
+    if (!cfgModal.hidden || !exportModal.hidden || !shortcutsModal.hidden || !authModal.hidden || !reportModal.hidden || !copyModal.hidden || !gridReportModal.hidden || !execSummaryModal.hidden || !notesModal.hidden || !auditModal.hidden || !todayShiftModal.hidden || !alertsModal.hidden) return;
     if (isTypingTarget(e.target)) return;
 
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){
@@ -7582,6 +7915,17 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     }
   }
 
+  if (todayShiftBtn) todayShiftBtn.addEventListener('click', openTodayShiftModal);
+  if (todayShiftClose) todayShiftClose.addEventListener('click', closeTodayShiftModal);
+  if (todayShiftOk) todayShiftOk.addEventListener('click', closeTodayShiftModal);
+  if (todayShiftModal) todayShiftModal.addEventListener('pointerdown', (e) => { if (e.target === todayShiftModal) closeTodayShiftModal(); });
+  if (todayShiftGoBtn) todayShiftGoBtn.addEventListener('click', () => { closeTodayShiftModal(); todayBtn.click(); });
+  if (alertsBtn) alertsBtn.addEventListener('click', openAlertsModal);
+  if (alertsClose) alertsClose.addEventListener('click', closeAlertsModal);
+  if (alertsClose2) alertsClose2.addEventListener('click', closeAlertsModal);
+  if (alertsModal) alertsModal.addEventListener('pointerdown', (e) => { if (e.target === alertsModal) closeAlertsModal(); });
+  if (alertsSave) alertsSave.addEventListener('click', saveAlertsFromForm);
+  if (alertsTest) alertsTest.addEventListener('click', testAlert);
   notesBtn.addEventListener('click', () => openNotesModal());
   auditBtn.addEventListener('click', () => openAuditModal());
   shareBtn.addEventListener('click', sharePublicLink);
@@ -7833,11 +8177,14 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     syncModalOpen();
   }
 
-  function fbApplyRemoteState(parsed, version, meta){
+  function fbApplyRemoteState(parsed, version, meta, initial){
+    const prevState = state;
+    const changes = initial ? [] : gridChangesBetween(prevState, parsed);
     if (selectionMode) resetSelectionMode();
     if (!popover.hidden) closePopover();
     activeCode = null;
     state = parsed;
+    if (initial) applyCurrentMonthView();
     auditBase = auditSnapshot(state);
     if (meta && meta.actualizado) setLastUpdate(meta.actualizado, meta.actualizadoPor || parsed.updatedBy || '');
     else setLastUpdate(parsed.updatedAt || '', parsed.updatedBy || '');
@@ -7848,13 +8195,17 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     updateBrushUI();
     updateSelectionUI();
     render();
+    if (!initial && changes.length) announceGridChanges(changes);
   }
 
-  function fbApplyPublicState(parsed, version, meta){
+  function fbApplyPublicState(parsed, version, meta, initial){
+    const prevState = state;
+    const changes = initial ? [] : gridChangesBetween(prevState, parsed);
     if (selectionMode) resetSelectionMode();
     if (!popover.hidden) closePopover();
     activeCode = null;
     state = parsed;
+    if (initial) applyCurrentMonthView();
     auditBase = auditSnapshot(state);
     if (meta && meta.actualizado) setLastUpdate(meta.actualizado, meta.actualizadoPor || parsed.updatedBy || '');
     else setLastUpdate(parsed.updatedAt || '', parsed.updatedBy || '');
@@ -7863,6 +8214,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     updateBrushUI();
     updateSelectionUI();
     render();
+    if (!initial && changes.length) announceGridChanges(changes);
   }
 
   async function fbLoadPublicGrid(){
@@ -7871,19 +8223,19 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     if (!doc || !doc.exists || !doc.payload) return;
     let parsed = null;
     try { parsed = normalize(JSON.parse(doc.payload)); } catch(e){}
-    if (parsed && doc.version > fbPublicVersion) fbApplyPublicState(parsed, doc.version, doc);
+    if (parsed && doc.version > fbPublicVersion) fbApplyPublicState(parsed, doc.version, doc, true);
   }
 
   function fbStartPublicPolling(){
     clearInterval(fbPublicPollTimer);
     fbPublicPollTimer = setInterval(async () => {
-      if (!fbConfig || fbSession || document.hidden) return;
+      if (!fbConfig || fbSession) return;
       const doc = await fbFetchPublicDoc();
       if (!doc || !doc.exists || !doc.payload) return;
       if (doc.version <= fbPublicVersion) return;
       let parsed = null;
       try { parsed = normalize(JSON.parse(doc.payload)); } catch(e){}
-      if (parsed) fbApplyPublicState(parsed, doc.version, doc);
+      if (parsed) fbApplyPublicState(parsed, doc.version, doc, false);
     }, FB_POLL_MS);
   }
 
@@ -8098,7 +8450,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       try { parsedPending = normalize(JSON.parse(pending.payload)); } catch(e){}
       if (parsedPending){
         fbOfflinePending = true;
-        fbApplyRemoteState(parsedPending, doc.exists ? (doc.version || 0) : 0, doc);
+        fbApplyRemoteState(parsedPending, doc.exists ? (doc.version || 0) : 0, doc, true);
         fbRemoteDirty = true;
         fbSetSync('busy', 'Guardando cambios pendientes…');
         return;
@@ -8109,7 +8461,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       let parsed = null;
       try { parsed = normalize(JSON.parse(doc.payload)); } catch(e){}
       if (parsed){
-        fbApplyRemoteState(parsed, doc.version, doc);
+        fbApplyRemoteState(parsed, doc.version, doc, true);
         fbErrorNotified = '';
         fbSetSync('ok', 'Sincronizado');
         return;
@@ -8128,7 +8480,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   }
 
   async function fbPollOnce(){
-    if (!fbConfig || !fbSession || fbRemoteSaving || document.hidden) return;
+    if (!fbConfig || !fbSession || fbRemoteSaving) return;
     try {
       if (!fbSynced){
         await fbEnsureInitialSync();
@@ -8145,7 +8497,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
         let parsed = null;
         try { parsed = normalize(JSON.parse(doc.payload)); } catch(e){}
         if (parsed){
-          fbApplyRemoteState(parsed, doc.version, doc);
+          fbApplyRemoteState(parsed, doc.version, doc, false);
           fbSetSync('ok', 'Actualizado desde la nube');
         }
       }
@@ -8505,6 +8857,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   buildSelectionCodes();
   updateLastUpdateUI();
   gridPersonFilter = readMyGridPerson();
+  loadAlertSettings();
   render();
   fbInit();
 })();
