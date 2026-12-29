@@ -2428,7 +2428,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     if (!gridTagFilter) return '';
     const total = (state.employees || []).length;
     const shown = visibleGridEmployees().length;
-    return 'Mostrando solo ' + gridTagFilter + ' · ' + shown + ' de ' + total + (total === 1 ? ' persona' : ' personas') + (canEdit ? ' · Para reordenar, elegí «Todos».' : '');
+    return 'Mostrando solo ' + gridTagFilter + ' · ' + shown + ' de ' + total + (total === 1 ? ' persona' : ' personas') + (canEdit ? ' · Las flechas reordenan en esta vista.' : '');
   }
   let gridFilterSig = '';
   function renderGridFilterBar(){
@@ -2524,13 +2524,13 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     dateRow += '</tr>';
 
     let body = '';
-    visibleGridEmployees().forEach((emp) => {
+    const shownEmps = visibleGridEmployees();
+    shownEmps.forEach((emp, shownIdx) => {
       body += `<tr class="emp emp-start turno" data-emp="${emp.id}">`;
-      const moveIdx = state.employees.indexOf(emp);
-      const moveHtml = (canEdit && !gridTagFilter)
+      const moveHtml = canEdit
         ? `<span class="name-move">` +
-          `<button type="button" class="name-move-btn" data-emp="${emp.id}" data-dir="-1" title="Subir" aria-label="Subir a ${esc(emp.name)}"${moveIdx <= 0 ? ' disabled' : ''}>▲</button>` +
-          `<button type="button" class="name-move-btn" data-emp="${emp.id}" data-dir="1" title="Bajar" aria-label="Bajar a ${esc(emp.name)}"${moveIdx < 0 || moveIdx >= state.employees.length - 1 ? ' disabled' : ''}>▼</button>` +
+          `<button type="button" class="name-move-btn" data-emp="${emp.id}" data-dir="-1" title="Subir" aria-label="Subir a ${esc(emp.name)}"${shownIdx <= 0 ? ' disabled' : ''}>▲</button>` +
+          `<button type="button" class="name-move-btn" data-emp="${emp.id}" data-dir="1" title="Bajar" aria-label="Bajar a ${esc(emp.name)}"${shownIdx >= shownEmps.length - 1 ? ' disabled' : ''}>▼</button>` +
           `</span>`
         : '';
       const empTag = cleanEmpTag(emp.tag, state.siglas);
@@ -3130,18 +3130,22 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const mv = e.target.closest('.name-move-btn');
     if (mv){
       e.preventDefault(); e.stopPropagation();
-      if (gridTagFilter) return;
       const empId = mv.dataset.emp;
       const dir = mv.dataset.dir === '1' ? 1 : -1;
       const list = state.employees;
-      const i = list.findIndex(x => x.id === empId);
-      const j = i + dir;
-      if (i >= 0 && j >= 0 && j < list.length){
-        pushUndo();
-        const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
-        saveNow(); render();
-        const nextBtn = sheet.querySelector('.name-move-btn[data-emp="' + empId + '"][data-dir="' + dir + '"]');
-        if (nextBtn && !nextBtn.disabled) nextBtn.focus();
+      const shown = visibleGridEmployees();
+      const sIdx = shown.findIndex(x => x.id === empId);
+      const target = sIdx >= 0 ? shown[sIdx + dir] : null;
+      if (target){
+        const i = list.findIndex(x => x.id === empId);
+        const j = list.findIndex(x => x.id === target.id);
+        if (i >= 0 && j >= 0){
+          pushUndo();
+          const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+          saveNow(); render();
+          const nextBtn = sheet.querySelector('.name-move-btn[data-emp="' + empId + '"][data-dir="' + dir + '"]');
+          if (nextBtn && !nextBtn.disabled) nextBtn.focus();
+        }
       }
       return;
     }
