@@ -217,6 +217,46 @@
   html[data-theme="dark"] .gf-chip:hover{border-color:#8a8a8a}
   html[data-theme="dark"] .gf-chip.on{background:#f5f5f5; color:#141414; border-color:#f5f5f5}
 
+  /* ---------- grilla individual ---------- */
+  .my-grid-bar{
+    display:flex; flex-wrap:wrap; align-items:center; gap:7px 11px;
+    padding:8px 26px;
+    background:rgba(247,239,227,.93);
+    border-bottom:1px solid #e7ddd0;
+  }
+  .my-grid-bar[hidden]{display:none}
+  .mg-label{
+    font-size:9.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--muted);
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .mg-label::before{content:""; width:9px; height:9px; border-radius:50%; background:var(--ink); display:inline-block}
+  .mg-select{
+    appearance:none; -webkit-appearance:none; height:32px; padding:0 30px 0 12px; min-width:200px; max-width:100%;
+    border:1px solid #d5c8b7; border-radius:999px; background-color:#ffffff; color:var(--ink);
+    font-size:12px; font-weight:700; letter-spacing:.02em; cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 16px) 14px,calc(100% - 11px) 14px;
+    background-size:5px 5px,5px 5px; background-repeat:no-repeat;
+  }
+  .mg-select:hover{border-color:var(--ink)}
+  .mg-select:focus-visible{outline:2px solid var(--ink); outline-offset:1px}
+  .mg-clear{
+    appearance:none; height:30px; padding:0 12px; border:1px dashed #cfc0ad; border-radius:999px; background:transparent; color:var(--ink-2);
+    font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+  }
+  .mg-clear:hover{border-color:var(--ink); color:var(--ink)}
+  .mg-clear[hidden]{display:none}
+  .mg-note{font-size:10.5px; color:var(--ink-2); letter-spacing:.01em; font-weight:600}
+  .mg-note[hidden]{display:none}
+  body.individual-view .my-grid-bar{background:rgba(238,227,210,.97); border-bottom-color:#d9c8b2}
+  html[data-theme="dark"] .my-grid-bar{background:rgba(16,16,16,.94); border-bottom-color:#2a2a2a}
+  html[data-theme="dark"] .mg-select{background-color:#242424; border-color:#3d3d3d; color:#f5f5f5}
+  html[data-theme="dark"] .mg-select:hover{border-color:#8a8a8a}
+  html[data-theme="dark"] .mg-clear{border-color:#3d3d3d; color:#dcdcdc}
+  html[data-theme="dark"] .mg-clear:hover{border-color:#f5f5f5; color:#ffffff}
+  html[data-theme="dark"] body.individual-view .my-grid-bar{background:rgba(24,22,20,.96); border-bottom-color:#3a332b}
+  html[data-theme="dark"] .mg-label::before{background:#f5f5f5}
+
   /* ---------- hoja ---------- */
   .stage{padding:26px 20px 48px; display:flex; justify-content:center; align-items:flex-start}
   .paper{
@@ -448,6 +488,8 @@
     .appbar{margin:8px 10px 0; padding:10px 14px; gap:10px; border-radius:13px}
     .toolbar{padding:8px 14px; top:auto; position:static}
     .grid-filter-bar{padding:8px 14px}
+    .my-grid-bar{padding:8px 14px}
+    .mg-select{min-width:170px}
     .actions{margin-left:0}
     .stage{padding:14px 8px 30px}
     .paper{padding:14px 12px 11px}
@@ -751,6 +793,10 @@
   body.locked .add-row,
   body.locked .name-remove,
   body.locked .shift-badge{display:none !important}
+  body.locked #notesBtn{display:none !important}
+  body.locked .name-note,
+  body.locked .note-mark,
+  body.locked .date-note{display:none !important}
   body.locked .emp-tag.empty{display:none !important}
   body.locked .emp-tag{cursor:default}
   body.locked .name-move{display:none !important}
@@ -1117,7 +1163,7 @@
   @media print{
     @page{size:landscape; margin:8mm}
     html,body{background:#ffffff !important}
-    .appbar,.toolbar,.selection-bar,.toast,.popover,.add-row,.name-remove,.shift-badge,.emp-tag.empty,.name-move,.grid-filter-bar,.modal-backdrop,.mobile-hint,#hoursPanel{display:none !important}
+    .appbar,.toolbar,.selection-bar,.toast,.popover,.add-row,.name-remove,.shift-badge,.emp-tag.empty,.name-move,.grid-filter-bar,.my-grid-bar,.modal-backdrop,.mobile-hint,#hoursPanel{display:none !important}
     .sheet td.cell.selected{background:transparent !important; box-shadow:none !important}
     .sheet td.cell.selected.val-F,
     .sheet td.cell.selected.val-0,
@@ -1317,6 +1363,13 @@
   <span class="sel-label">Aplicar</span>
   <div class="sel-codes" id="selCodes"></div>
   <button class="sel-cancel" id="selCancel" type="button">Cancelar selección</button>
+</div>
+
+<div class="my-grid-bar" id="myGridBar" hidden>
+  <label class="mg-label" for="myGridSelect">Grilla individual</label>
+  <select class="mg-select" id="myGridSelect" aria-label="Elegí tu nombre para ver solo tu grilla"></select>
+  <button type="button" class="mg-clear" id="myGridClear" hidden>Ver grilla completa</button>
+  <span class="mg-note" id="myGridNote" role="status" aria-live="polite" hidden></span>
 </div>
 
 <div class="grid-filter-bar" id="gridFilterBar" hidden>
@@ -1933,6 +1986,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   const STORAGE_KEY = 'grilla-turno-guardia-v1';
   const VAC_MIN = 4;
   const VERSIONS_KEY = STORAGE_KEY + '-versions-v1';
+  const MY_GRID_KEY = STORAGE_KEY + '-mi-grilla-v1';
   const URL_PARAMS = new URLSearchParams(location.search || '');
   const FORCE_PUBLIC = URL_PARAMS.get('publico') === '1' || URL_PARAMS.get('vista') === 'publica';
   const DEFAULT_SIGLAS = [];
@@ -1957,6 +2011,10 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   const todayBtn = $('#todayBtn');
   const gridFilterBar = $('#gridFilterBar');
   const gfChips = $('#gfChips');
+  const myGridBar = $('#myGridBar');
+  const myGridSelect = $('#myGridSelect');
+  const myGridClear = $('#myGridClear');
+  const myGridNote = $('#myGridNote');
   const gfNote = $('#gfNote');
   const editHint = $('#editHint');
   const savedStatus = $('#savedStatus');
@@ -2287,6 +2345,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   let selected = new Set();
   let selAnchor = null;
   let gridTagFilter = '';
+  let gridPersonFilter = '';
   let renderedTodayIso = '';
   let todayIso = todayIsoStr();
   let selDragging = false;
@@ -2814,6 +2873,88 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     return true;
   }
 
+  /* ---------- grilla individual: cada persona elige su nombre y ve solo su grilla ---------- */
+  function readMyGridPerson(){
+    try { return localStorage.getItem(MY_GRID_KEY) || ''; } catch(e){ return ''; }
+  }
+  function saveMyGridPerson(){
+    try {
+      if (gridPersonFilter) localStorage.setItem(MY_GRID_KEY, gridPersonFilter);
+      else localStorage.removeItem(MY_GRID_KEY);
+    } catch(e){}
+  }
+  function myGridEmployee(){
+    if (!gridPersonFilter) return null;
+    return (state.employees || []).find(e => e.id === gridPersonFilter) || null;
+  }
+  function pruneGridPersonFilter(){
+    if (gridPersonFilter && !myGridEmployee()){
+      gridPersonFilter = '';
+      saveMyGridPerson();
+    }
+  }
+  function shiftSummaryText(code){
+    if (!code) return '';
+    const nm = codeName(code);
+    return nm ? code + ' · ' + nm : code;
+  }
+  function myGridTodayText(emp){
+    if (!emp || !emp.days) return '';
+    const today = todayIsoStr();
+    const rec = emp.days[today] || {};
+    const todayTxt = rec.t ? shiftSummaryText(rec.t) : (rec.c ? shiftSummaryText(rec.c) : '');
+    let out = todayTxt ? 'Hoy: ' + todayTxt : 'Hoy: sin turno cargado';
+    for (let i = 1; i <= 60; i++){
+      const iso = addDaysIso(today, i);
+      const r = emp.days[iso];
+      if (!r) continue;
+      const code = r.t || r.c;
+      if (!code) continue;
+      if (code === 'M' || code === 'N' || isTimeCode(code)){
+        out += ' · Próximo turno: ' + formatDmy(iso) + ' · ' + shiftSummaryText(code);
+        break;
+      }
+    }
+    return out;
+  }
+  let myGridSig = '';
+  function renderMyGridBar(){
+    if (!myGridBar || !myGridSelect) return;
+    const emps = state.employees || [];
+    pruneGridPersonFilter();
+    if (!emps.length){
+      gridPersonFilter = '';
+      myGridBar.hidden = true;
+      document.body.classList.remove('individual-view');
+      return;
+    }
+    myGridBar.hidden = false;
+    const sig = emps.map(e => e.id + ':' + e.name).join('|') + '#' + gridPersonFilter;
+    if (sig !== myGridSig){
+      myGridSig = sig;
+      myGridSelect.innerHTML = '<option value="">Elegí tu nombre…</option>' + emps.map(e => '<option value="' + esc(e.id) + '">' + esc(e.name) + '</option>').join('');
+    }
+    myGridSelect.value = gridPersonFilter;
+    const emp = myGridEmployee();
+    if (myGridClear) myGridClear.hidden = !emp;
+    const note = emp ? myGridTodayText(emp) : '';
+    if (myGridNote){ myGridNote.textContent = note; myGridNote.hidden = !note; }
+    document.body.classList.toggle('individual-view', !!emp);
+  }
+  function setGridPersonFilter(id){
+    const next = (state.employees || []).some(e => e.id === id) ? id : '';
+    if (next === gridPersonFilter) return;
+    gridPersonFilter = next;
+    if (gridPersonFilter) gridTagFilter = '';
+    saveMyGridPerson();
+    if (selectionMode) resetSelectionMode();
+    render();
+    if (gridPersonFilter){
+      const emp = myGridEmployee();
+      toast(emp ? 'Grilla individual de ' + emp.name : 'Grilla individual');
+    }
+  }
+
   /* ---------- filtro en pantalla por sigla ---------- */
   const TAG_PALETTE = ['#5a2f1c', '#8a4a12', '#6b5a14', '#8a1f1f', '#9a6a12', '#4f3322'];
   function siglaColor(tag){
@@ -2835,9 +2976,10 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     if (gridTagFilter && !gridTagCounts()[gridTagFilter]) gridTagFilter = '';
   }
   function visibleGridEmployees(){
-    const list = state.employees || [];
-    if (!gridTagFilter) return list;
-    return list.filter(e => empTagOf(e) === gridTagFilter);
+    let list = state.employees || [];
+    if (gridPersonFilter) list = list.filter(e => e.id === gridPersonFilter);
+    if (gridTagFilter) list = list.filter(e => empTagOf(e) === gridTagFilter);
+    return list;
   }
   function gridFilterNoteText(){
     if (!gridTagFilter) return '';
@@ -2848,6 +2990,11 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   let gridFilterSig = '';
   function renderGridFilterBar(){
     if (!gridFilterBar) return;
+    if (gridPersonFilter){
+      gridFilterBar.hidden = true;
+      gridFilterSig = '';
+      return;
+    }
     const counts = gridTagCounts();
     const tags = (state.siglas || []).filter(t => counts[t] > 0);
     if (!tags.length){
@@ -2878,6 +3025,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const next = (state.siglas || []).indexOf(tag) >= 0 ? tag : '';
     if (next === gridTagFilter) return;
     gridTagFilter = next;
+    if (gridTagFilter && gridPersonFilter){ gridPersonFilter = ''; saveMyGridPerson(); }
     if (gridTagFilter){
       const vis = new Set(visibleGridEmployees().map(e => e.id));
       const kept = new Set();
@@ -2891,7 +3039,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   function cellHTML(emp, row, d, val){
     const on = selected.has(selKey(emp.id, row, d.iso));
     const isToday = d.iso === todayIso;
-    const note = cellNoteOf(emp.id, row, d.iso);
+    const note = canEdit ? cellNoteOf(emp.id, row, d.iso) : '';
     const cls = 'cell' + (val ? ' val-' + esc(val) : '') + (on ? ' selected' : '') + (isToday ? ' today' : '') + (note ? ' has-note' : '');
     const tip = (val ? codeInfoTitle(val) : '') + (note ? ((val ? ' · ' : '') + 'Nota: ' + note) : '');
     return `<td class="${cls}" data-emp="${emp.id}" data-row="${row}" data-date="${d.iso}" aria-selected="${on ? 'true' : 'false'}"${tip ? ` title="${esc(tip)}"` : ''}>${esc(val)}${note ? '<span class="note-mark" aria-hidden="true"></span>' : ''}</td>`;
@@ -2911,7 +3059,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
         if (run >= VAC_MIN){
           const fs = run >= 7 ? 10 : 8.5;
           const vacToday = todayIso >= days[i].iso && todayIso <= days[j-1].iso;
-          const vacNote = days.slice(i, j).some(x => cellNoteOf(emp.id, row, x.iso));
+          const vacNote = canEdit && days.slice(i, j).some(x => cellNoteOf(emp.id, row, x.iso));
           out += `<td class="cell vac-band${vacToday ? ' today' : ''}${vacNote ? ' has-note' : ''}" colspan="${run}" data-emp="${emp.id}" data-row="${row}" data-start="${days[i].iso}" data-span="${run}" data-end="${days[j-1].iso}" title="Vacaciones" aria-label="Vacaciones"><span class="vac-word" style="font-size:${fs}px">${VAC_LETTERS}</span>${vacNote ? '<span class="note-mark"></span>' : ''}</td>`;
           i = j;
           continue;
@@ -2927,7 +3075,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const days = cal.days;
     let cols = '<colgroup><col class="name-col">' + '<col class="day-col">'.repeat(days.length) + '</colgroup>';
     const totalEmpCorner = (state.employees || []).length;
-    const cornerCount = totalEmpCorner + (totalEmpCorner === 1 ? ' persona' : ' personas');
+    const cornerCount = (gridPersonFilter && myGridEmployee()) ? '1 de ' + totalEmpCorner : (totalEmpCorner + (totalEmpCorner === 1 ? ' persona' : ' personas'));
     let wdRow = '<tr class="wd-row"><th class="corner" rowspan="2" scope="col" aria-label="Don Pedro"><img class="corner-logo" src="' + CORNER_LOGO_SRC + '" alt="Don Pedro"><span class="corner-count">' + cornerCount + '</span></th>';
     let dateRow = '<tr class="dates-row">';
     for (const d of days){
@@ -2935,7 +3083,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
       const mods = (d.weekend ? ' weekend' : '') + (d.kind === 'feriado' ? ' feriado' : (d.kind === 'nolab' ? ' nolab' : '')) + (d.inMonth ? '' : ' out') + (isToday ? ' today' : '');
       const tip = (holidayTitle(d.hols) ? holidayTitle(d.hols) + ' · ' : '') + (isToday ? 'Hoy · ' : '') + (canEdit ? 'Clic para seleccionar todo el día' : 'Fecha');
       wdRow += `<th class="wd${mods}" scope="col">${WEEKDAYS[d.wd]}</th>`;
-      const dayNote = dayNoteOf(d.iso);
+      const dayNote = canEdit ? dayNoteOf(d.iso) : '';
       dateRow += `<th class="date${mods}${dayNote ? ' has-note' : ''}" scope="col" data-date="${d.iso}" title="${esc(dayNote ? tip + ' · Nota del día: ' + dayNote : tip)}"${isToday ? ' aria-current="date"' : ''}>${d.num}${dayNote ? '<span class="date-note" aria-hidden="true">✎</span>' : ''}</th>`;
     }
     wdRow += '</tr>';
@@ -2952,7 +3100,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
           `</span>`
         : '';
       const empTag = cleanEmpTag(emp.tag, state.siglas);
-      const empNote = personNoteOf(emp.id);
+      const empNote = canEdit ? personNoteOf(emp.id) : '';
       const noteBtnHtml = (canEdit || empNote) ? `<button type="button" class="name-note${empNote ? ' has-note' : ''}" data-emp="${emp.id}" title="${empNote ? esc('Nota de ' + emp.name + ': ' + empNote) : 'Agregar nota para ' + esc(emp.name)}" aria-label="${empNote ? 'Ver o editar nota de ' + esc(emp.name) : 'Agregar nota para ' + esc(emp.name)}">✎</button>` : '';
       const tagHtml = (empTag || (canEdit && (state.siglas || []).length))
         ? `<button type="button" class="emp-tag${empTag ? ' has-tag' : ' empty'}"${empTag ? ' style="--sigla:' + siglaColor(empTag) + '"' : ''} data-emp="${emp.id}" data-tag="${esc(empTag)}" title="${empTag ? 'Sigla ' + esc(empTag) + ' · clic para cambiar' : 'Asignar sigla'}" aria-label="${empTag ? 'Sigla ' + esc(empTag) + ' de ' + esc(emp.name) + '. Cambiar' : 'Asignar sigla a ' + esc(emp.name)}">${empTag ? esc(empTag) : 'SIGLA'}</button>`
@@ -3097,7 +3245,8 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   }
 
   function renderHours(cal){
-    const filterIds = gridTagFilter ? visibleGridEmployees().map(e => e.id) : null;
+    pruneGridPersonFilter();
+    const filterIds = (gridTagFilter || gridPersonFilter) ? visibleGridEmployees().map(e => e.id) : null;
     const { rows, totals } = hoursSummaryFor(cal, null, null, filterIds ? visibleGridEmployees() : null);
     const lic = licenceSummaryFor(cal, filterIds);
     const cellNum = (mins) => `<td class="num${mins ? '' : ' zero'}">${fmtHours(mins)}</td>`;
@@ -3105,7 +3254,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     const licRows = lic.rows.length ? lic.rows.map(r => `<tr><td>${esc(r.name)}</td>${licCell('LM', r.LM)}${licCell('ART', r.ART)}${licCell('CAP', r.CAP)}</tr>`).join('') : '<tr><td colspan="4" class="zero">Sin licencias ni capacitaciones en el período.</td></tr>';
     hoursPanel.innerHTML = `<div class="hours-panel">` +
       `<div class="hours-intro"><span class="hours-title">Horas del período</span>` +
-      `<span class="hours-range">${visibleRangeLabel(cal)}${gridTagFilter ? ' · solo ' + esc(gridTagFilter) : ''}</span>` +
+      `<span class="hours-range">${visibleRangeLabel(cal)}${gridTagFilter ? ' · solo ' + esc(gridTagFilter) : (gridPersonFilter ? ' · solo ' + esc((myGridEmployee() || {}).name || '') : '')}</span>` +
       `<span class="hours-note">Nocturno: ${esc(state.nightStart)} a ${esc(state.nightEnd)} · M, N, F, 0, VAC, LM, ART y CAP no suman horas.</span></div>` +
       `<table class="hours-table" aria-label="Resumen de horas por persona"><thead><tr><th>Empleado</th><th>Diurnas</th><th>Nocturnas</th><th>Total</th></tr></thead><tbody>` +
       (rows.length ? rows.map(r => `<tr><td>${esc(r.name)}</td>${cellNum(r.day)}${cellNum(r.night)}${cellNum(r.total)}</tr>`).join('') : '<tr><td colspan="4" class="zero">Sin personas en la grilla.</td></tr>') +
@@ -3128,6 +3277,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     renderHours(cal);
     renderControls(cal);
     renderGridFilterBar();
+    renderMyGridBar();
     renderedTodayIso = todayIso;
     if (!popover.hidden) closePopover();
     buildBrushes();
@@ -7014,6 +7164,8 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     e.preventDefault();
     setGridTagFilter(chip.dataset.tag || '');
   });
+  if (myGridSelect) myGridSelect.addEventListener('change', () => setGridPersonFilter(myGridSelect.value));
+  if (myGridClear) myGridClear.addEventListener('click', () => setGridPersonFilter(''));
 
   todayBtn.addEventListener('click', () => {
     refreshTodayIso();
@@ -7362,6 +7514,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
     notesList.innerHTML = items.map(n => '<div class="note-item" data-scope="' + n.scope + '" data-emp="' + esc(n.empId) + '" data-date="' + esc(n.date) + '" data-row="' + esc(n.row) + '"><div class="note-item-head"><span class="note-badge">' + (n.scope === 'day' ? 'Día' : (n.scope === 'person' ? 'Persona' : 'Celda')) + '</span><b>' + esc(n.label) + '</b>' + (canEdit ? '<button type="button" class="note-edit" data-edit="1">Editar</button>' : '') + '</div><p>' + esc(n.text) + '</p></div>').join('');
   }
   function openNotesModal(prefill){
+    if (!canEdit) return;
     if (!popover.hidden) closePopover();
     [cfgModal, periodModal, exportModal, shortcutsModal, reportModal, copyModal, gridReportModal, execSummaryModal, auditModal].forEach(m => { if (m) m.hidden = true; });
     const p = prefill || {};
@@ -8351,6 +8504,7 @@ const HOLIDAYS = [{"date":"2025-01-01","name":"Año Nuevo","short":"Año Nuevo",
   updateNetworkIndicator();
   buildSelectionCodes();
   updateLastUpdateUI();
+  gridPersonFilter = readMyGridPerson();
   render();
   fbInit();
 })();
